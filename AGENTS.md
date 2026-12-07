@@ -1,0 +1,67 @@
+# AGENTS.md — SmoreExamples.jl
+
+SmoreExamples.jl ships five Pluto notebooks that demonstrate the Smore packages (Smore.jl, which loads SmoreBase.jl, SmoreFit.jl and SmoreGSA.jl), and two exported functions to list and open them. It has no modelling code. The whole package is `src/SmoreExamples.jl`; the notebooks are `examples/*.jl`.
+
+Entry points:
+
+- `list_examples()` in `src/SmoreExamples.jl`: returns an `ExampleList` (a vector of `ExampleInfo(file, title)`) read from `examples/`.
+- `run_example(name = "logistic_growth_pipeline.jl"; dir = nothing)` in `src/SmoreExamples.jl`: copies the notebooks to `dir` (a temporary folder by default) and calls `Pluto.run`. It starts a server, opens a browser and blocks.
+
+## Commands
+
+Run every command from the repository root and pass `--project` explicitly.
+
+| Task | Command |
+|---|---|
+| Run the tests | `julia --project=. -e 'using Pkg; Pkg.test()'` |
+| Run the test file directly | `julia --project=. test/runtests.jl` |
+| Set up the docs environment | `julia --project=docs -e 'using Pkg; Pkg.develop(PackageSpec(path=pwd())); Pkg.instantiate()'` |
+| Build the docs (runs the doctests) | `julia --project=docs docs/make.jl` |
+| Run only the doctests | `julia --project=docs -e 'using Documenter, SmoreExamples; DocMeta.setdocmeta!(SmoreExamples, :DocTestSetup, :(using SmoreExamples); recursive=true); doctest(SmoreExamples)'` |
+| Run one notebook without a browser and render it | `julia --project=. docs/render_notebooks.jl nonidentifiability.jl` |
+| Render all notebooks (about two minutes) | `julia --project=. docs/render_notebooks.jl` |
+
+The BergmanLabRegistry must be installed for any of these: `pkg> registry add https://github.com/drbergman-lab/BergmanLabRegistry`.
+
+## Layout
+
+| Path | Contents |
+|---|---|
+| `src/SmoreExamples.jl` | The module: `examplesdir`, `ExampleInfo`, `ExampleList`, `_example_title`, `list_examples`, `run_example`, `__init__` |
+| `examples/*.jl` | The notebooks. Every `.jl` file here is treated as a notebook |
+| `test/runtests.jl` | Tests of `list_examples` and `_example_title`. They do not run notebooks |
+| `docs/make.jl` | Site build; defines `rendered_notebook_note`, called from `@eval` blocks on the notebook pages |
+| `docs/journal.jl` | Generates `docs/src/dev/journal.md` from the `!!! tierjournal` blocks. Do not edit `journal.md` by hand; commit it after a build |
+| `docs/render_notebooks.jl` | Writes `docs/src/rendered/<name>.html` and `docs/src/rendered/versions.toml`. Not run by `make.jl`; its output is committed |
+| `docs/src/examples/<name>.md` | One page per notebook |
+| `docs/src/assets/tiers.css`, `docs/src/assets/tiers.js` | Depth selector shared by the five Smore sites. Copy changes to all five; do not edit one site alone |
+
+## Invariants
+
+- Do not call `run_example` in a test, a doctest or an `@example` block. It blocks and opens a browser.
+- `__init__` prints the notebook list only when `isinteractive()` and `ENV["SMOREEXAMPLES_QUIET"] != "true"`. It must stay silent in tests and docs builds, and must not throw.
+- The exports are `run_example` and `list_examples`. `ExampleInfo` and `ExampleList` are documented but not exported.
+- Only notebooks go in `examples/`. A notebook's first `md"""` cell starts with a `# ` heading, which is its title in `list_examples`.
+- No notebook cell calls `Pkg.activate`, `Pkg.add` or `Pkg.develop`. That would turn off Pluto's package manager, which is what installs Plots.jl for the notebooks.
+- The notebooks are committed without the two environment cells (`PLUTO_PROJECT_TOML_CONTENTS`, `PLUTO_MANIFEST_TOML_CONTENTS`) that Pluto appends when it saves. Opening a file under `examples/` in Pluto rewrites it with them: work on a copy.
+- After any change to a file in `examples/`, run `docs/render_notebooks.jl` for it and commit the output. `docs/make.jl` compares a hash of each notebook with `docs/src/rendered/versions.toml` and fails when they differ.
+- After adding, removing or retitling a notebook, update the doctests in the docstrings of `list_examples` and `ExampleList`, the table in `README.md`, `pages` in `docs/make.jl`, and the tables in `docs/src/index.md` and `docs/src/man/running.md`. The steps are in `docs/src/dev/architecture.md`, section "Adding a notebook".
+- `docs/src/dev/` holds only `architecture.md` and `journal.md`; `tiers.js` gates exactly those two sidebar entries.
+- `docs/Manifest.toml`, `Manifest.toml` and `docs/build/` are git-ignored. Do not commit them.
+
+## Conventions
+
+- Function names in this package are `snake_case` (`run_example`, `list_examples`); internal helpers start with an underscore (`_example_title`). The other Smore packages use `camelCase` for functions. Do not rename either: both are exported API.
+- Types are `PascalCase`; files are `snake_case.jl`.
+- Documentation follows the tiered format: `!!! tierbrief`, `!!! tierfull`, then the code, then `!!! tierdev` and `!!! tierjournal "YYYY-MM-DD — Title"`, in that order within a section, and never a code block inside a tier block. `docs/journal.jl` warns when the order is wrong.
+- Terms: "complex model (CM)", "surrogate model (SM)", "CM parameter set", "prior range", "confidence interval (CI)" with "open" or "bounded" sides. Package names carry ".jl" in prose.
+
+## Sharp edges
+
+- The notebooks do not run in the SmoreExamples.jl project. `run_example` passes Pluto a startup expression that activates it, but Pluto's package manager then switches the notebook process to an environment built from the notebook's `using` lines. This is why the notebooks can load Plots.jl, which is in `[extras]` and `[compat]` of `Project.toml` but not in `[deps]`, and why the `[compat]` bound on Smore.jl does not limit the Smore.jl version a notebook runs with.
+- `Pkg.develop(PackageSpec(path=pwd()))` on Julia 1.11 or later adds a `[sources]` section with an absolute path to `docs/Project.toml`. Restore the file (`git checkout docs/Project.toml`) before committing.
+- `run_example` does not check `name`. A name that is not a bundled file, including one without `.jl`, fails inside Pluto with a `SystemError`.
+- `run_example` skips notebooks that already exist in `dir`, so a user's folder keeps an old copy after the package is updated.
+- The notebooks call one internal SmoreBase.jl function, `SmoreBase._evaluate`, and the two custom-data notebooks add methods to underscore-prefixed SmoreBase.jl functions (`_sliceCmParamSet`, `_times`, `_mean`, `_sd`, `_cov`). A SmoreBase.jl release can break them without a breaking version number. `docs/render_notebooks.jl` is the check.
+- The sensitivity numbers in `logistic_growth_pipeline.jl` change between runs: the `rng` passed to `runSensitivity` seeds the SM parameter draws only.
+- Rendered notebooks under `docs/build/rendered/` are standalone Pluto exports. They are not Documenter pages and do not load `tiers.css` or `tiers.js`.
