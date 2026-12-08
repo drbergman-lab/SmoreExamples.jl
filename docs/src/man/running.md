@@ -95,8 +95,9 @@ run_example("cm_posterior_pipeline.jl")
     versions a notebook runs with are the newest the installed registries
     allow, not those the `[compat]` section of SmoreExamples.jl's
     `Project.toml` allows. And the `Pkg.instantiate()` call writes a
-    `Manifest.toml` into the SmoreExamples.jl package folder, which nothing
-    reads afterwards.
+    `Manifest.toml` into the SmoreExamples.jl package folder. Every later
+    notebook process reads it and instantiates from it again when the startup
+    expression runs, although no notebook cell runs in that environment.
 
 !!! tierjournal "2026-05-21 — run_example opens a copy, not the bundled file"
     Decided: `run_example` copies every bundled notebook to a writable folder
@@ -169,8 +170,11 @@ using SmoreExamples
     `Pluto.run`.
 
 !!! tierfull
-    This is what to do on a remote computer, where `run_example` would try to
-    open a browser there. Copy the notebook first: the files of an installed
+    `run_example` always tries to open a browser and always serves on
+    Pluto's default host and port. On a remote computer it still works: when
+    no browser opens, Pluto prints the address, which you can reach through
+    SSH port forwarding. To pick the port or host, or to stop the browser
+    attempt, start Pluto yourself. Copy the notebook first: the files of an installed
     package are read-only, and Pluto saves into the notebook file while it
     runs. Pluto.jl is installed together with SmoreExamples.jl, but
     `import Pluto` needs it in your active environment, so add it there

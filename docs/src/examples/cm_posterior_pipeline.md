@@ -8,8 +8,8 @@ CurrentModule = SmoreExamples
 
 !!! tierbrief
     This is the SmoreFit.jl notebook: `buildPosterior`, the three bridges, the
-    posterior weights, and scores at CM parameter values between the grid
-    points.
+    posterior weights, and scores at CM parameter values between the CM
+    parameter sets of the grid.
 
 !!! tierfull
     The SM is an exponential decay, ``y(t) = a\,e^{-bt}``, and the CM
@@ -19,18 +19,18 @@ CurrentModule = SmoreExamples
     deviation of 0.2, and one `fitSurrogate` call and one
     `quantifyUncertainty` call fit and profile the SM at all 36.
 
-    The data are made the same way at a point the grid does not contain,
-    `(cm_a, cm_b) = (2.7, 0.45)`, and are passed to `buildPosterior` as a
-    `CMData` with a single CM parameter set. `buildPosterior` profiles the SM
+    The data are made the same way at a CM parameter set the grid does not
+    contain, `(cm_a, cm_b) = (2.7, 0.45)`, and are passed to `buildPosterior`
+    as a `CMData` with a single CM parameter set. `buildPosterior` profiles the SM
     against the data and scores each CM parameter set by how well its
     confidence intervals (CIs) for the SM parameters overlap those from the
     data. In the rendered copy 3 of the 36 CM parameter sets are accepted,
-    and the one with the highest score is `(2.6, 0.44)`, the grid point
-    nearest the true one.
+    and the one with the highest score is `(2.6, 0.44)`, the CM parameter
+    set of the grid nearest the true one.
 
     The notebook then compares the three bridges on the same input, turns the
     scores into weights with `posteriorWeights`, and uses `posteriorScore` and
-    `inPosterior` to score CM parameter values between the grid points, on a
+    `inPosterior` to score CM parameter values between those of the grid, on a
     40 × 40 grid and at single points. It uses neither the identifiability
     gate nor the elbow threshold; for those see the
     [gate page of SmoreFit.jl](https://drbergman-lab.github.io/SmoreFit.jl/stable/man/gate/).

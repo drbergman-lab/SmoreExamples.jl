@@ -13,8 +13,10 @@ Run every command from the repository root and pass `--project` explicitly.
 
 | Task | Command |
 |---|---|
+| Set up the package environment, once per clone (`Manifest.toml` is git-ignored; the test-file and render commands need it) | `julia --project=. -e 'using Pkg; Pkg.instantiate()'` |
 | Run the tests | `julia --project=. -e 'using Pkg; Pkg.test()'` |
 | Run the test file directly | `julia --project=. test/runtests.jl` |
+| Run one test | No command: the suite is one file with one nested `@testset` (`"_example_title"`); the line above is the smallest unit |
 | Set up the docs environment | `julia --project=docs -e 'using Pkg; Pkg.develop(PackageSpec(path=pwd())); Pkg.instantiate()'` |
 | Build the docs (runs the doctests) | `julia --project=docs docs/make.jl` |
 | Run only the doctests | `julia --project=docs -e 'using Documenter, SmoreExamples; DocMeta.setdocmeta!(SmoreExamples, :DocTestSetup, :(using SmoreExamples); recursive=true); doctest(SmoreExamples)'` |
@@ -45,7 +47,7 @@ The BergmanLabRegistry must be installed for any of these: `pkg> registry add ht
 - No notebook cell calls `Pkg.activate`, `Pkg.add` or `Pkg.develop`. That would turn off Pluto's package manager, which is what installs Plots.jl for the notebooks.
 - The notebooks are committed without the two environment cells (`PLUTO_PROJECT_TOML_CONTENTS`, `PLUTO_MANIFEST_TOML_CONTENTS`) that Pluto appends when it saves. Opening a file under `examples/` in Pluto rewrites it with them: work on a copy.
 - After any change to a file in `examples/`, run `docs/render_notebooks.jl` for it and commit the output. `docs/make.jl` compares a hash of each notebook with `docs/src/rendered/versions.toml` and fails when they differ.
-- After adding, removing or retitling a notebook, update the doctests in the docstrings of `list_examples` and `ExampleList`, the table in `README.md`, `pages` in `docs/make.jl`, and the tables in `docs/src/index.md` and `docs/src/man/running.md`. The steps are in `docs/src/dev/architecture.md`, section "Adding a notebook".
+- After adding, removing or retitling a notebook, update the doctests in the docstrings of `ExampleInfo` (it pins the first notebook), `ExampleList` and `list_examples`, the table in `README.md`, `pages` in `docs/make.jl`, and the tables in `docs/src/index.md` and `docs/src/man/running.md`. The steps are in `docs/src/dev/architecture.md`, section "Adding a notebook".
 - `docs/src/dev/` holds only `architecture.md` and `journal.md`; `tiers.js` gates exactly those two sidebar entries.
 - `docs/Manifest.toml`, `Manifest.toml` and `docs/build/` are git-ignored. Do not commit them.
 

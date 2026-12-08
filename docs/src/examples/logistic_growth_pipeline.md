@@ -31,7 +31,7 @@ CurrentModule = SmoreExamples
     sensitivity numbers change from one run to the next, the EFAST indices in
     the third decimal place and the Morris values by more. The
     notebook seeds the `rng` it passes to `runSensitivity`, and that generator
-    makes the SM parameter draws; the CM parameter points that EFAST and
+    makes the SM parameter draws; the CM parameter sets that EFAST and
     Morris choose come from Julia's default generator, which the notebook
     does not seed.
 

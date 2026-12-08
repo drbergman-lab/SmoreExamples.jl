@@ -24,17 +24,21 @@ Where each part of SmoreExamples.jl lives, what happens when a notebook is opene
 
 ## What happens in `run_example`
 
-The steps of `run_example("nonidentifiability.jl"; dir = "smore_notebooks")`, in `src/SmoreExamples.jl`:
+!!! tierbrief
+    The steps of `run_example("nonidentifiability.jl"; dir = "smore_notebooks")`,
+    in `src/SmoreExamples.jl`.
 
 1. The destination is `dir`, created with `mkpath`, or a new `mktempdir(; prefix = "SmoreExamples_")` when `dir` is `nothing`.
 2. Every `.jl` file in `examplesdir()` that is not already in the destination is copied there and made writable (`chmod` to `0o644`).
 3. With a temporary destination, a warning says that edits will be lost.
 4. The path of the requested notebook is printed, and `Pluto.run(notebook = path, workspace_custom_startup_expr = startup)` starts the server. `startup` is `import Pkg; Pkg.activate(<package folder>); Pkg.instantiate()`.
 5. Pluto opens the notebook and starts a process for it, which runs `startup`.
-6. Pluto's package manager reads the notebook's `using` lines, builds an environment for the notebook with Smore.jl, Plots.jl and Distributions.jl, installs what is missing, and makes that environment the active one in the notebook process.
+6. Pluto's package manager reads the notebook's `using` lines, builds an environment for the notebook with Smore.jl, Plots.jl and, in four of the five notebooks, Distributions.jl, installs what is missing, and makes that environment the active one in the notebook process.
 7. The cells run. Pluto writes the environment into the notebook copy.
 
-`list_examples` is simpler: it lists the `.jl` files in `examplesdir()`, sorts them, and reads each file's title with `_example_title`.
+!!! tierdev
+    `list_examples` is simpler: it lists the `.jl` files in `examplesdir()`,
+    sorts them, and reads each file's title with `_example_title`.
 
 ## Three environments
 
@@ -70,13 +74,15 @@ The steps of `run_example("nonidentifiability.jl"; dir = "smore_notebooks")`, in
 - **Notebooks are committed without an environment.** Pluto adds two cells holding a `Project.toml` and a `Manifest.toml` when it saves a notebook it has run. The files in `examples/` do not have them. Opening a file of the repository in Pluto adds them, so open a copy.
 - **`__init__` is silent outside interactive sessions and never throws.** Tests, docs builds and scripts load the package without output.
 - **The exports are `run_example` and `list_examples`.**
-- **The doctests pin the list.** The docstrings of `list_examples` and `ExampleList` show the five notebooks, so the docs job fails when a notebook is added, removed or retitled until they are updated.
+- **The doctests pin the list.** The docstrings of `list_examples` and `ExampleList` show the five notebooks, and the one of `ExampleInfo` shows the first, so the docs job fails when a notebook is added, removed or retitled until they are updated.
 - **A rendered copy matches its notebook.** `docs/make.jl` compares a hash of each notebook with the one in `docs/src/rendered/versions.toml` and stops the build when they differ.
 - **`docs/src/dev/` holds only `architecture.md` and `journal.md`.** The depth selector hides exactly these two sidebar entries below the Dev and Journal depths.
 
 !!! tierjournal "2026-07-02 — The notebooks say \"CM parameter set\""
-    The notebooks moved from "cohort" and `n_param_sets` to "CM parameter set"
-    and `n_cm_param_sets`, with Smore.jl 0.4. (Pull request #13.)
+    The notebooks moved from "cohort" and `n_param_sets` to "CM param_set" and
+    `n_cm_param_sets`, with Smore.jl 0.4 (pull request #13). Later the same
+    day the prose changed from "CM param_set" to "CM parameter set" (pull
+    request #14).
 
 !!! tierjournal "2026-07-07 — CustomSurrogateModel in every notebook"
     The notebooks use `CustomSurrogateModel` where they used
@@ -86,39 +92,39 @@ The steps of `run_example("nonidentifiability.jl"; dir = "smore_notebooks")`, in
 
 ## Tests
 
-```
-julia --project=. -e 'using Pkg; Pkg.test()'
-```
+!!! tierbrief
+    The suite is one file, `test/runtests.jl`, and runs in a few seconds. It
+    checks that `list_examples` returns existing `.jl` files with non-empty
+    titles, and that `_example_title` finds a heading and falls back to the
+    file name. It does not run the notebooks and does not call `run_example`;
+    `docs/render_notebooks.jl` runs them, and stops at the first cell that
+    errors.
 
-The suite is one file, `test/runtests.jl`, and runs in a few seconds. It checks that `list_examples` returns existing `.jl` files with non-empty titles, and that `_example_title` finds a heading and falls back to the file name. It does not run the notebooks and does not call `run_example`. To run it without `Pkg.test`, or to run part of it, run or paste from the file:
-
-```
-julia --project=. test/runtests.jl
-```
-
-The notebooks are run by `docs/render_notebooks.jl`, which stops at the first cell that errors:
-
-```
-julia --project=. docs/render_notebooks.jl nonidentifiability.jl
-```
-
-The docs and the doctests:
-
-```
-julia --project=docs -e 'using Pkg; Pkg.develop(PackageSpec(path=pwd())); Pkg.instantiate()'
-julia --project=docs docs/make.jl
-```
+| Task | Command |
+|---|---|
+| Set up the package environment, once per clone (`Manifest.toml` is git-ignored) | `julia --project=. -e 'using Pkg; Pkg.instantiate()'` |
+| Run the tests | `julia --project=. -e 'using Pkg; Pkg.test()'` |
+| Run the test file without `Pkg.test` (needs the set-up line) | `julia --project=. test/runtests.jl` |
+| Run one test | No command: the suite is one file with one nested `@testset` (`"_example_title"`), and the line above is the smallest unit |
+| Run one notebook and render it (needs the set-up line) | `julia --project=. docs/render_notebooks.jl nonidentifiability.jl` |
+| Set up the docs environment | `julia --project=docs -e 'using Pkg; Pkg.develop(PackageSpec(path=pwd())); Pkg.instantiate()'` |
+| Build the docs and run the doctests | `julia --project=docs docs/make.jl` |
 
 ## Adding a notebook
 
-`nonidentifiability.jl` is the model to follow: it was added as one file in `examples/`, with a row in the README table and links to it from the notebooks it complements.
+!!! tierbrief
+    `nonidentifiability.jl` is the model to follow: it was added as one file
+    in `examples/`, with a row in the README table and links to it from the
+    notebooks it complements.
 
 1. Write the notebook in Pluto, outside the repository. Start it with a `md"""` cell whose first line is the `# ` title, and load packages with plain `using` lines.
 2. Copy it to `examples/<name>.jl` without the two environment cells Pluto appended (the ones that define `PLUTO_PROJECT_TOML_CONTENTS` and `PLUTO_MANIFEST_TOML_CONTENTS`), and remove their two lines from the cell order at the end of the file.
-3. Update the doctests in the docstrings of `list_examples` and `ExampleList` in `src/SmoreExamples.jl`.
+3. Update the doctests in the docstrings of `ExampleInfo`, `ExampleList` and `list_examples` in `src/SmoreExamples.jl`.
 4. Add the notebook to the table in `README.md`.
 5. Write `docs/src/examples/<name>.md` after one of the existing pages, add it to `pages` in `docs/make.jl`, and add it to the tables in `docs/src/index.md` and `docs/src/man/running.md`.
 6. Render it: `julia --project=. docs/render_notebooks.jl <name>.jl`.
 7. Run the tests and build the docs.
 
-After editing an existing notebook, only step 6 is needed, plus the page if what the notebook does has changed.
+!!! tierdev
+    After editing an existing notebook, only step 6 is needed, plus the page
+    if what the notebook does has changed.

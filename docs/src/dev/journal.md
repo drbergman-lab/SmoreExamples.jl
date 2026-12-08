@@ -75,8 +75,10 @@ pull request #17.)
 
 ## 2026-07-02 — The notebooks say \"CM parameter set\"
 
-The notebooks moved from "cohort" and `n_param_sets` to "CM parameter set"
-and `n_cm_param_sets`, with Smore.jl 0.4. (Pull request #13.)
+The notebooks moved from "cohort" and `n_param_sets` to "CM param_set" and
+`n_cm_param_sets`, with Smore.jl 0.4 (pull request #13). Later the same
+day the prose changed from "CM param_set" to "CM parameter set" (pull
+request #14).
 
 *From [`dev/architecture.md`](architecture.md)*
 
