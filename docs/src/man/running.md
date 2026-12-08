@@ -40,9 +40,12 @@ examples[3].file, examples[3].title
     A notebook with no such heading gets its file name without `.jl`.
 
     Pluto writes a `# ╔═╡ <cell id>` line before every cell, and it starts
-    with `# ` too. `_example_title` leaves a `md"""` block at a line holding
-    only the closing `"""`, so those markers are never read as a title; the
-    `_example_title` test set in `test/runtests.jl` has a case for it.
+    with `# ` too. `_example_title` treats a `md"""` block as closed only at
+    a line holding nothing but `"""`, so a marker after such a block is not
+    read as a title (the `_example_title` test set in `test/runtests.jl`
+    checks this). A block that closes on a line with other text, such as
+    `md"""Some text"""` on one line, stays open, and the next marker becomes
+    the title.
 
 ## Open a notebook
 
