@@ -63,8 +63,16 @@ function render_notebook(session, file)
     # frontmatter, so the page title is set here.
     title = SmoreExamples._example_title(src)
     escaped = replace(title, "&" => "&amp;", "<" => "&lt;", ">" => "&gt;")
-    html = Pluto.generate_html(notebook; binder_url_js = "undefined",
-                               header_html = "<title>$escaped · SmoreExamples.jl</title>")
+    # The exported state includes `notebook.path`, which here is the temporary
+    # copy (a per-user folder on this computer). Export under the bare file name
+    # so the committed HTML carries no machine-specific path.
+    html = try
+        notebook.path = file
+        Pluto.generate_html(notebook; binder_url_js = "undefined",
+                            header_html = "<title>$escaped · SmoreExamples.jl</title>")
+    finally
+        notebook.path = path
+    end
     Pluto.SessionActions.shutdown(session, notebook; async = false)
 
     out = joinpath(RENDER_OUT, replace(file, r"\.jl$" => ".html"))

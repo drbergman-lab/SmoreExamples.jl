@@ -9,7 +9,7 @@ SmoreFit = "0.8.0"
 SmoreGSA = "0.5.0"
 julia = "1.13.4"
 rendered = "2026-12-07"
-seconds = 30
+seconds = 35
 source_sha256 = "97cc169cbaab4442c31e84b1bac0c26fc4514c67c7e641b9a0be1e4105ca91ee"
 
 ["logistic_growth_pipeline.jl"]
@@ -22,7 +22,7 @@ SmoreFit = "0.8.0"
 SmoreGSA = "0.5.0"
 julia = "1.13.4"
 rendered = "2026-12-07"
-seconds = 23
+seconds = 27
 source_sha256 = "0ae85c65bef7f12afbf2ea5c63379fc22c5595e0d3d98ff1b691d8bbd7e43912"
 
 ["nonidentifiability.jl"]
@@ -35,7 +35,7 @@ SmoreFit = "0.8.0"
 SmoreGSA = "0.5.0"
 julia = "1.13.4"
 rendered = "2026-12-07"
-seconds = 20
+seconds = 24
 source_sha256 = "184e090429e60bc39d6d88b2124debf2cc71fdbb0167e36741d43b45a60c6380"
 
 ["replicate_runs_custom_loss.jl"]
@@ -48,7 +48,7 @@ SmoreFit = "0.8.0"
 SmoreGSA = "0.5.0"
 julia = "1.13.4"
 rendered = "2026-12-07"
-seconds = 21
+seconds = 25
 source_sha256 = "e4a7cda9db52593e8f9f9f6a8db4842298d90902bcc954e9b293bf8fafff9548"
 
 ["single_obs_custom_data.jl"]
@@ -61,5 +61,5 @@ SmoreFit = "0.8.0"
 SmoreGSA = "0.5.0"
 julia = "1.13.4"
 rendered = "2026-12-07"
-seconds = 20
+seconds = 24
 source_sha256 = "9f751a20f01935c3d5cc6b4c6c1368b1bc16037411753cc51e78dc4125ad17aa"
