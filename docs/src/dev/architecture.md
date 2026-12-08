@@ -65,7 +65,7 @@ Where each part of SmoreExamples.jl lives, what happens when a notebook is opene
 - **The exports are `run_example` and `list_examples`.**
 - **The doctests pin the list.** The docstrings of `list_examples` and `ExampleList` show the five notebooks, and the one of `ExampleInfo` shows the first, so the docs job fails when a notebook is added, removed or retitled until they are updated.
 - **A rendered copy matches its notebook.** `docs/make.jl` compares a hash of each notebook with the one in `docs/src/rendered/versions.toml` and stops the build when they differ.
-- **Only the architecture page is gated by depth.** The default `gates` keyword of `tierAssets`, `["dev/architecture" => :dev]`, hides every sidebar link whose URL contains `/dev/architecture` below the Dev depth. A further Dev-only page needs its own entry in `gates` in `docs/make.jl`; without one it shows at every depth.
+- **Only the architecture page is hidden from the sidebar by depth.** The default `gates` keyword of `tierAssets`, `["dev/architecture" => :dev]`, hides every sidebar link whose URL contains `/dev/architecture` below the Dev depth, except the link to the page being read. A further Dev-only page needs its own entry in `gates` in `docs/make.jl`; without one it shows at every depth.
 - **The selector's files are not copied into this repository.** A change to the selector is made in DocumenterTiers.jl.
 
 ## Tests
