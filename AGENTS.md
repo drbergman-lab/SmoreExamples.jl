@@ -32,11 +32,10 @@ The BergmanLabRegistry must be installed for any of these: `pkg> registry add ht
 | `src/SmoreExamples.jl` | The module: `examplesdir`, `ExampleInfo`, `ExampleList`, `_example_title`, `list_examples`, `run_example`, `__init__` |
 | `examples/*.jl` | The notebooks. Every `.jl` file here is treated as a notebook |
 | `test/runtests.jl` | Tests of `list_examples` and `_example_title`. They do not run notebooks |
-| `docs/make.jl` | Site build; defines `rendered_notebook_note`, called from `@eval` blocks on the notebook pages |
-| `docs/tiercheck.jl` | Included by `make.jl`; warns when tier blocks on a page are out of order or use an unknown tier name |
+| `docs/make.jl` | Site build; defines `rendered_notebook_note`, called from `@eval` blocks on the notebook pages. Passes `tierAssets(@__DIR__)` from DocumenterTiers.jl as the site's assets: it writes `docs/src/assets/tiers.css` and `docs/src/assets/tiers.js` (both git-ignored), returns them as the assets, and warns when tier blocks on a page are out of order (brief, full, dev) or use an unknown tier name |
+| `docs/Project.toml` | The docs environment: Documenter.jl, DocumenterTiers.jl (the depth selector, <https://github.com/drbergman-lab/DocumenterTiers.jl>) and SmoreExamples.jl |
 | `docs/render_notebooks.jl` | Writes `docs/src/rendered/<name>.html` and `docs/src/rendered/versions.toml`. Not run by `make.jl`; its output is committed |
 | `docs/src/examples/<name>.md` | One page per notebook |
-| `docs/src/assets/tiers.css`, `docs/src/assets/tiers.js` | Depth selector shared by the five Smore sites. Copy changes to all five; do not edit one site alone |
 
 ## Invariants
 
@@ -48,14 +47,15 @@ The BergmanLabRegistry must be installed for any of these: `pkg> registry add ht
 - The notebooks are committed without the two environment cells (`PLUTO_PROJECT_TOML_CONTENTS`, `PLUTO_MANIFEST_TOML_CONTENTS`) that Pluto appends when it saves. Opening a file under `examples/` in Pluto rewrites it with them: work on a copy.
 - After any change to a file in `examples/`, run `docs/render_notebooks.jl` for it and commit the output. `docs/make.jl` compares a hash of each notebook with `docs/src/rendered/versions.toml` and fails when they differ.
 - After adding, removing or retitling a notebook, update the doctests in the docstrings of `ExampleInfo` (it pins the first notebook), `ExampleList` and `list_examples`, the table in `README.md`, `pages` in `docs/make.jl`, and the tables in `docs/src/index.md` and `docs/src/man/running.md`. The steps are in `docs/src/dev/architecture.md`, section "Adding a notebook".
-- `docs/src/dev/` holds only `architecture.md`; `tiers.js` gates exactly that sidebar entry.
-- `docs/Manifest.toml`, `Manifest.toml` and `docs/build/` are git-ignored. Do not commit them.
+- The architecture page is hidden from the sidebar below the Dev depth by the default `gates` keyword of `tierAssets`, `["dev/architecture" => :dev]`, which hides every sidebar link whose URL contains `/dev/architecture`. A further Dev-only page needs its own entry in `gates` in `docs/make.jl`; without one it shows at every depth. Gate pages, not the `dev` directory: the development version of the site is deployed under `<root>/dev/`, so `"dev" => :dev` would match every link of that version.
+- Do not add copies of the selector's files (`tiers.css`, `tiers.js`, a tier-order check) to this repository. A change to the selector is made in DocumenterTiers.jl.
+- `docs/Manifest.toml`, `Manifest.toml`, `docs/build/`, `docs/src/assets/tiers.css` and `docs/src/assets/tiers.js` are git-ignored. Do not commit them.
 
 ## Conventions
 
 - Function names in this package are `snake_case` (`run_example`, `list_examples`); internal helpers start with an underscore (`_example_title`). The other Smore packages use `camelCase` for functions. Do not rename either: both are exported API.
 - Types are `PascalCase`; files are `snake_case.jl`.
-- Documentation follows the tiered format: `!!! tierbrief`, `!!! tierfull`, then the code, then `!!! tierdev`, in that order within a section, and never a code block inside a tier block. `docs/tiercheck.jl` warns when the order is wrong.
+- Documentation follows the tiered format: `!!! tierbrief`, `!!! tierfull`, then the code, then `!!! tierdev`, in that order within a section, and never a code block inside a tier block. `tierAssets` in `docs/make.jl` warns during the build when the order is wrong.
 - Terms: "complex model (CM)", "surrogate model (SM)", "CM parameter set", "prior range", "confidence interval (CI)" with "open" or "bounded" sides. Package names carry ".jl" in prose.
 
 ## Sharp edges

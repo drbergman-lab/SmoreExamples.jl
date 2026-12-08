@@ -14,11 +14,10 @@ Where each part of SmoreExamples.jl lives, what happens when a notebook is opene
 | `examples/*.jl` | The five Pluto notebooks. They ship with the package, and `list_examples` reads this folder at run time |
 | `test/runtests.jl` | The test suite |
 | `Project.toml` | Dependencies of the package: Pluto.jl, Smore.jl, Distributions.jl. Plots.jl is under `[extras]` and `[compat]` only |
-| `docs/make.jl` | Builds this site. Defines `rendered_notebook_note`, which the notebook pages call |
-| `docs/tiercheck.jl` | Warns when tier blocks on a page are out of order or use an unknown tier name |
+| `docs/make.jl` | Builds this site. Defines `rendered_notebook_note`, which the notebook pages call, and passes `tierAssets(@__DIR__)` as the site's assets. `tierAssets` writes `docs/src/assets/tiers.css` and `docs/src/assets/tiers.js` (both git-ignored), returns them as the assets, and warns when tier blocks on a page are out of order (brief, full, dev) or use an unknown tier name |
+| `docs/Project.toml` | Dependencies of the docs environment: Documenter.jl, SmoreExamples.jl, and [DocumenterTiers.jl](https://github.com/drbergman-lab/DocumenterTiers.jl), which provides the depth selector |
 | `docs/render_notebooks.jl` | Runs the notebooks and writes their rendered copies. Run by hand, not by `make.jl` |
 | `docs/src/rendered/` | The rendered copies (`<name>.html`) and `versions.toml`. Generated, and committed |
-| `docs/src/assets/tiers.css`, `docs/src/assets/tiers.js` | The depth selector of this site, shared with the other Smore packages |
 | `docs/src/examples/<name>.md` | One page per notebook |
 | `.github/workflows/CI.yml` | Tests on Julia `lts`, `1` and `pre`; the `docs` job builds and deploys this site and runs the doctests |
 
@@ -66,7 +65,8 @@ Where each part of SmoreExamples.jl lives, what happens when a notebook is opene
 - **The exports are `run_example` and `list_examples`.**
 - **The doctests pin the list.** The docstrings of `list_examples` and `ExampleList` show the five notebooks, and the one of `ExampleInfo` shows the first, so the docs job fails when a notebook is added, removed or retitled until they are updated.
 - **A rendered copy matches its notebook.** `docs/make.jl` compares a hash of each notebook with the one in `docs/src/rendered/versions.toml` and stops the build when they differ.
-- **`docs/src/dev/` holds only `architecture.md`.** The depth selector hides exactly this sidebar entry below the Dev depth.
+- **Only the architecture page is gated by depth.** The default `gates` keyword of `tierAssets`, `["dev/architecture" => :dev]`, hides every sidebar link whose URL contains `/dev/architecture` below the Dev depth. A further Dev-only page needs its own entry in `gates` in `docs/make.jl`; without one it shows at every depth.
+- **The selector's files are not copied into this repository.** A change to the selector is made in DocumenterTiers.jl.
 
 ## Tests
 
