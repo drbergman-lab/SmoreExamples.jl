@@ -33,7 +33,7 @@ The BergmanLabRegistry must be installed for any of these: `pkg> registry add ht
 | `examples/*.jl` | The notebooks. Every `.jl` file here is treated as a notebook |
 | `test/runtests.jl` | Tests of `list_examples` and `_example_title`. They do not run notebooks |
 | `docs/make.jl` | Site build; defines `rendered_notebook_note`, called from `@eval` blocks on the notebook pages |
-| `docs/journal.jl` | Generates `docs/src/dev/journal.md` from the `!!! tierjournal` blocks. Do not edit `journal.md` by hand; commit it after a build |
+| `docs/tiercheck.jl` | Included by `make.jl`; warns when tier blocks on a page are out of order or use an unknown tier name |
 | `docs/render_notebooks.jl` | Writes `docs/src/rendered/<name>.html` and `docs/src/rendered/versions.toml`. Not run by `make.jl`; its output is committed |
 | `docs/src/examples/<name>.md` | One page per notebook |
 | `docs/src/assets/tiers.css`, `docs/src/assets/tiers.js` | Depth selector shared by the five Smore sites. Copy changes to all five; do not edit one site alone |
@@ -48,14 +48,14 @@ The BergmanLabRegistry must be installed for any of these: `pkg> registry add ht
 - The notebooks are committed without the two environment cells (`PLUTO_PROJECT_TOML_CONTENTS`, `PLUTO_MANIFEST_TOML_CONTENTS`) that Pluto appends when it saves. Opening a file under `examples/` in Pluto rewrites it with them: work on a copy.
 - After any change to a file in `examples/`, run `docs/render_notebooks.jl` for it and commit the output. `docs/make.jl` compares a hash of each notebook with `docs/src/rendered/versions.toml` and fails when they differ.
 - After adding, removing or retitling a notebook, update the doctests in the docstrings of `ExampleInfo` (it pins the first notebook), `ExampleList` and `list_examples`, the table in `README.md`, `pages` in `docs/make.jl`, and the tables in `docs/src/index.md` and `docs/src/man/running.md`. The steps are in `docs/src/dev/architecture.md`, section "Adding a notebook".
-- `docs/src/dev/` holds only `architecture.md` and `journal.md`; `tiers.js` gates exactly those two sidebar entries.
+- `docs/src/dev/` holds only `architecture.md`; `tiers.js` gates exactly that sidebar entry.
 - `docs/Manifest.toml`, `Manifest.toml` and `docs/build/` are git-ignored. Do not commit them.
 
 ## Conventions
 
 - Function names in this package are `snake_case` (`run_example`, `list_examples`); internal helpers start with an underscore (`_example_title`). The other Smore packages use `camelCase` for functions. Do not rename either: both are exported API.
 - Types are `PascalCase`; files are `snake_case.jl`.
-- Documentation follows the tiered format: `!!! tierbrief`, `!!! tierfull`, then the code, then `!!! tierdev` and `!!! tierjournal "YYYY-MM-DD — Title"`, in that order within a section, and never a code block inside a tier block. `docs/journal.jl` warns when the order is wrong.
+- Documentation follows the tiered format: `!!! tierbrief`, `!!! tierfull`, then the code, then `!!! tierdev`, in that order within a section, and never a code block inside a tier block. `docs/tiercheck.jl` warns when the order is wrong.
 - Terms: "complex model (CM)", "surrogate model (SM)", "CM parameter set", "prior range", "confidence interval (CI)" with "open" or "bounded" sides. Package names carry ".jl" in prose.
 
 ## Sharp edges
