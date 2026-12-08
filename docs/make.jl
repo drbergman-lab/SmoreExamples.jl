@@ -39,6 +39,9 @@ makedocs(;
     modules=[SmoreExamples],
     authors="Daniel Bergman <danielrbergman@gmail.com> and contributors",
     sitename="SmoreExamples.jl",
+    # Named here rather than read from the git origin, so a checkout whose origin is not
+    # GitHub (a local clone, a fork) still builds.
+    repo=Remotes.GitHub("drbergman-lab", "SmoreExamples.jl"),
     format=Documenter.HTML(;
         canonical="https://drbergman-lab.github.io/SmoreExamples.jl",
         edit_link="main",
