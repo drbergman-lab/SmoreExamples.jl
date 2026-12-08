@@ -1,8 +1,7 @@
 using SmoreExamples
 using Documenter
+using DocumenterTiers
 import Markdown, SHA, TOML
-
-include("tiercheck.jl")   # warns when tier blocks are out of order or unknown
 
 # The pages under docs/src/examples/ call this from an `@eval` block, below
 # their link to the notebook's rendered copy (docs/src/rendered/*.html, made by
@@ -45,7 +44,7 @@ makedocs(;
     format=Documenter.HTML(;
         canonical="https://drbergman-lab.github.io/SmoreExamples.jl",
         edit_link="main",
-        assets=["assets/tiers.css", "assets/tiers.js"],
+        assets=tierAssets(@__DIR__),   # also checks the tier blocks of every page
     ),
     pages=[
         "Home" => "index.md",
