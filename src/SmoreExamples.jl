@@ -1,3 +1,11 @@
+"""
+    SmoreExamples
+
+Runnable Pluto notebooks for the Smore packages (Smore.jl, which loads
+SmoreBase.jl, SmoreFit.jl and SmoreGSA.jl). The package exports two functions:
+[`list_examples`](@ref) lists the bundled notebooks, and
+[`run_example`](@ref) copies them to a folder and opens one in Pluto.
+"""
 module SmoreExamples
 
 import Pluto
@@ -15,8 +23,10 @@ One bundled example notebook, as listed by [`list_examples`](@ref).
 
 - `file::String`: the notebook's file name, for example
   `"nonidentifiability.jl"`. Pass it to [`run_example`](@ref).
-- `title::String`: the notebook's first Markdown heading, or the file name
-  without `.jl` when the notebook has no heading.
+- `title::String`: the first level-1 heading (a line starting with `# `)
+  inside a `md\"\"\"` block of the notebook, or the file name without `.jl`
+  when there is none. A `## ` heading, or a heading in a one-line `md"..."`
+  cell, does not count.
 
 # Examples
 
@@ -137,13 +147,13 @@ function list_examples()
 end
 
 """
-    run_example(name = "logistic_growth_pipeline.jl"; dir = nothing)
+    run_example(name = "logistic_growth_pipeline.jl"; dir = nothing) -> Nothing
 
 Open the bundled example notebook `name` in Pluto.
 
 Copies every bundled notebook to `dir`, starts a Pluto server, and opens the
 copy of `name` in the default web browser. The call does not return while the
-server runs; stop the server with `Ctrl+C`.
+server runs; stop the server with `Ctrl+C`, after which it returns `nothing`.
 
 Pluto's package manager gives each notebook an environment of its own. The first
 time a notebook runs, Pluto installs the packages the notebook loads (Smore.jl,

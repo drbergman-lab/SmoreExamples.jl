@@ -6,6 +6,12 @@ CurrentModule = SmoreExamples
 
 SmoreExamples.jl exports two functions: one lists the bundled notebooks, the other opens one.
 
+## Module
+
+```@docs
+SmoreExamples
+```
+
 ## Functions
 
 ```@docs
