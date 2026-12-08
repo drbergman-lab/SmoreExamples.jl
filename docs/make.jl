@@ -2,7 +2,7 @@ using SmoreExamples
 using Documenter
 import Markdown, SHA, TOML
 
-include("journal.jl")   # regenerates docs/src/dev/journal.md, checks tier order
+include("tiercheck.jl")   # warns when tier blocks are out of order or unknown
 
 # The pages under docs/src/examples/ call this from an `@eval` block, below
 # their link to the notebook's rendered copy (docs/src/rendered/*.html, made by
@@ -62,7 +62,6 @@ makedocs(;
         "API reference" => "api.md",
         "Developers" => [
             "Architecture" => "dev/architecture.md",
-            "Journal" => "dev/journal.md",
         ],
     ],
     checkdocs=:exports,
