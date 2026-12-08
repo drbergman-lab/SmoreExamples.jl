@@ -15,7 +15,7 @@ Where each part of SmoreExamples.jl lives, what happens when a notebook is opene
 | `test/runtests.jl` | The test suite |
 | `Project.toml` | Dependencies of the package: Pluto.jl, Smore.jl, Distributions.jl. Plots.jl is under `[extras]` and `[compat]` only |
 | `docs/make.jl` | Builds this site. Defines `rendered_notebook_note`, which the notebook pages call |
-| `docs/journal.jl` | Collects the `!!! tierjournal` blocks into `docs/src/dev/journal.md` and checks the order of tier blocks |
+| `docs/tiercheck.jl` | Warns when tier blocks on a page are out of order or use an unknown tier name |
 | `docs/render_notebooks.jl` | Runs the notebooks and writes their rendered copies. Run by hand, not by `make.jl` |
 | `docs/src/rendered/` | The rendered copies (`<name>.html`) and `versions.toml`. Generated, and committed |
 | `docs/src/assets/tiers.css`, `docs/src/assets/tiers.js` | The depth selector of this site, shared with the other Smore packages |
@@ -56,16 +56,6 @@ Where each part of SmoreExamples.jl lives, what happens when a notebook is opene
     copy gets the newest versions the registries allow. `versions.toml` in
     `docs/src/rendered/` records the versions the rendered copies ran with.
 
-!!! tierjournal "2026-05-21 — One dependency on Smore.jl"
-    The package was renamed from SMoReExamples to SmoreExamples, and its three
-    dependencies on SMoReBase, SMoReGloS and SMoReParS were replaced by one on
-    Smore.jl. (Commit `42e49de`.)
-
-!!! tierjournal "2026-07-01 — Plots.jl in place of CairoMakie"
-    The notebooks' figures moved from CairoMakie to Plots.jl. CairoMakie left
-    `[deps]`; Plots.jl was added under `[extras]` and `[compat]`, not under
-    `[deps]`. (Commit `3843398`.)
-
 ## Invariants
 
 - **Only notebooks in `examples/`.** Every `.jl` file there is listed by `list_examples` and copied by `run_example`. A helper script in that folder would show up as a notebook.
@@ -76,19 +66,7 @@ Where each part of SmoreExamples.jl lives, what happens when a notebook is opene
 - **The exports are `run_example` and `list_examples`.**
 - **The doctests pin the list.** The docstrings of `list_examples` and `ExampleList` show the five notebooks, and the one of `ExampleInfo` shows the first, so the docs job fails when a notebook is added, removed or retitled until they are updated.
 - **A rendered copy matches its notebook.** `docs/make.jl` compares a hash of each notebook with the one in `docs/src/rendered/versions.toml` and stops the build when they differ.
-- **`docs/src/dev/` holds only `architecture.md` and `journal.md`.** The depth selector hides exactly these two sidebar entries below the Dev and Journal depths.
-
-!!! tierjournal "2026-07-02 — The notebooks say \"CM parameter set\""
-    The notebooks moved from "cohort" and `n_param_sets` to "CM param_set" and
-    `n_cm_param_sets`, with Smore.jl 0.4 (pull request #13). Later the same
-    day the prose changed from "CM param_set" to "CM parameter set" (pull
-    request #14).
-
-!!! tierjournal "2026-07-07 — CustomSurrogateModel in every notebook"
-    The notebooks use `CustomSurrogateModel` where they used
-    `AnalyticalSurrogateModel`. (Pull request #15; the release that requires
-    the Smore.jl version with `CustomSurrogateModel` followed on 2026-10-30,
-    pull request #17.)
+- **`docs/src/dev/` holds only `architecture.md`.** The depth selector hides exactly this sidebar entry below the Dev depth.
 
 ## Tests
 

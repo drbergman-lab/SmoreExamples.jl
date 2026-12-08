@@ -39,18 +39,10 @@ examples[3].file, examples[3].title
     text in `_example_title` (`src/SmoreExamples.jl`); the notebook is not run.
     A notebook with no such heading gets its file name without `.jl`.
 
-!!! tierjournal "2026-06-22 — list_examples and the list printed on load"
-    Added `list_examples`, the `ExampleInfo` and `ExampleList` types, and the
-    list printed when the package is loaded in an interactive session, with
-    `SMOREEXAMPLES_QUIET` to turn it off. (Pull request #9.)
-
-!!! tierjournal "2026-06-23 — Titles come only from headings inside md blocks"
-    Decided: `_example_title` leaves a `md"""` block at its closing `"""`,
-    so a `# ` line counts as the title only inside such a block. Until then
-    the block was never left, and in a notebook whose first block has no
-    heading the next `# ╔═╡ <cell id>` marker, which Pluto writes before every
-    cell, was read as the title. The test suite has a case for it. (Pull
-    request #10.)
+    Pluto writes a `# ╔═╡ <cell id>` line before every cell, and it starts
+    with `# ` too. `_example_title` leaves a `md"""` block at a line holding
+    only the closing `"""`, so those markers are never read as a title; the
+    `_example_title` test set in `test/runtests.jl` has a case for it.
 
 ## Open a notebook
 
@@ -98,24 +90,6 @@ run_example("cm_posterior_pipeline.jl")
     `Manifest.toml` into the SmoreExamples.jl package folder. Every later
     notebook process reads it and instantiates from it again when the startup
     expression runs, although no notebook cell runs in that environment.
-
-!!! tierjournal "2026-05-21 — run_example opens a copy, not the bundled file"
-    Decided: `run_example` copies every bundled notebook to a writable folder
-    and opens the copy, with a temporary folder and a warning as the default,
-    and passes a `workspace_custom_startup_expr` that activates the
-    SmoreExamples.jl project. (Commit `f9a1420`.)
-
-!!! tierjournal "2026-12-07 — The notebooks run in Pluto's environment, not the package's"
-    Found while writing these pages, with Pluto 1.1.0: the startup expression
-    activates the SmoreExamples.jl project, and Pluto's package manager then
-    replaces it with the notebook's own environment before any cell runs. The
-    project is the active one only for a notebook with a cell that calls
-    `Pkg.activate`, `Pkg.add` or `Pkg.develop`, which no bundled notebook
-    has. The docs said the notebook opens "with the SmoreExamples project
-    activated"; they now describe what runs.
-    Open: whether to drop the startup expression, whose only lasting effect
-    is a `Manifest.toml` in the package folder, and whether to fix the
-    notebooks' package versions by committing them with their environments.
 
 ## Keep your edits
 
@@ -220,16 +194,3 @@ Pluto.run(notebook = notebook, launch_browser = false, port = 1235)
     the versions in `docs/src/rendered/versions.toml`. `docs/make.jl` does not
     run it; the output is committed. Run it again after changing a notebook:
     `julia --project=. docs/render_notebooks.jl`.
-
-!!! tierjournal "2026-12-07 — Rendered notebooks are committed, not built with the site"
-    Decided: the static HTML copies are made by hand with
-    `docs/render_notebooks.jl` and committed under `docs/src/rendered/`, with
-    the versions that made them in `versions.toml`.
-    Rejected: running the notebooks in `docs/make.jl`. On a computer with
-    every package already installed the five notebooks take about two minutes;
-    on the CI runner Pluto's package manager would first install and
-    precompile Smore.jl and Plots.jl on every build, and a new release of any
-    of those packages could fail the site build of a repository that had not
-    changed.
-    Cost: the five files are 4.1 MB, about 1 MB compressed, added to the
-    repository each time they are made again.

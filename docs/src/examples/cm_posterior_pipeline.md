@@ -84,22 +84,3 @@ Main.rendered_notebook_note("cm_posterior_pipeline.jl")
     flat profiles used in Step 7", which `logistic_growth_pipeline.jl` does
     not use. The numbers on this page come from the code and the rendered
     copy.
-
-!!! tierjournal "2026-05-24 — The SmoreFit.jl notebook"
-    `cm_posterior_pipeline.jl` was added as the notebook for SmoreFit.jl.
-    (Commit `43b06ae`.)
-
-!!! tierjournal "2026-11-12 — Jaccard score with SmoreFit.jl 0.6"
-    Smore.jl 0.7 brought SmoreFit.jl 0.6, where the `:box_overlap` bridge
-    scores overlap as the Jaccard index by default. The notebook's bridge
-    table and list of defaults were updated, with a pointer to
-    `box_score = :data_normalized` for the earlier score. The results barely
-    moved: the same 3 of 36 CM parameter sets are accepted, the top one is
-    unchanged, and the threshold examples give the same answers. (Pull
-    request #19.)
-
-!!! tierjournal "2026-11-19 — A paragraph on what the result records"
-    With Smore.jl 0.8, the notebook gained a paragraph on the fields of the
-    posterior that record how it was built: `data_problem`, `interp`, and the
-    profile settings in `data_profiles.method` and `uq_results[i].method`.
-    (Pull request #20.)

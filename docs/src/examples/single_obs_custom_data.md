@@ -100,10 +100,3 @@ Main.rendered_notebook_note("single_obs_custom_data.jl")
     `SmoreBase._sd(d::SingleObsCMDataSlice) = fill(d.cv, size(d.obs))`, that
     no text introduces and no cell runs: it is the method for a constant
     standard deviation, not the one the notebook uses.
-
-!!! tierjournal "2026-05-22 — The two custom-data notebooks"
-    `single_obs_custom_data.jl` and `replicate_runs_custom_loss.jl` were
-    added. The data types in them define `n_cm_param_sets` (then named
-    `n_param_sets`) but not `n_times`, `n_variables` or `n_conditions`:
-    `fitSurrogate` needs the first to check the starting values, and does not
-    need the others. (Commit `82b6a83`.)

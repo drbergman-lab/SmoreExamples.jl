@@ -86,14 +86,3 @@ Main.rendered_notebook_note("replicate_runs_custom_loss.jl")
     Because the loss is custom, the data types define no `_mean`, `_sd` or
     `_cov`: only `GaussianNLL` calls those. The notebook loads
     Distributions.jl and Statistics without calling them.
-
-!!! tierjournal "2026-05-22 — The loss is given to SMFitProblem"
-    `replicate_runs_custom_loss.jl` was added, with the loss specified in
-    `SMFitProblem`. It defined two losses, a mean absolute error and a mean
-    squared error, and compared the two fits. (Commit `82b6a83`, which also
-    added `single_obs_custom_data.jl`.)
-
-!!! tierjournal "2026-07-02 — One loss, no comparison"
-    The notebook was cut down to the mean absolute error loss; the mean
-    squared error loss and the comparison of the two fits were removed.
-    (Pull request #14.)

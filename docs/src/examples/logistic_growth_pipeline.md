@@ -87,16 +87,3 @@ Main.rendered_notebook_note("logistic_growth_pipeline.jl")
     "NLL at fit". `errors` holds the loss at the fitted parameters, which for
     `GaussianNLL` is the negative log-likelihood, so the number printed is the
     log-likelihood.
-
-!!! tierjournal "2026-05-20 — The first notebook"
-    `logistic_growth_pipeline.jl` was added as the package's first notebook.
-    (Commit `5c3d591`.)
-
-!!! tierjournal "2026-06-23 — The window runs to saturation"
-    Decided: the time grid is `0:1:20` (21 points), past the inflection point
-    and into saturation, so that both SM parameters are identifiable, and the
-    sensitivity analysis uses the same logistic SM with CM parameters `cm_r`
-    and `cm_K`.
-    Replaced: a grid of `0:0.5:5`, on which `K` had no upper CI bound, and a
-    separate exponential-decay SM for the sensitivity analysis. The
-    short-window case moved to `nonidentifiability.jl`. (Pull request #10.)

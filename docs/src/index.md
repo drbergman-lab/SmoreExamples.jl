@@ -47,12 +47,6 @@ pkg> add SmoreExamples
 
 `add SmoreExamples` installs [Smore.jl](https://github.com/drbergman-lab/Smore.jl) and [Pluto.jl](https://plutojl.org) with it.
 
-!!! tierjournal "2026-12-07 — The install block lists the General registry"
-    Decided: `pkg> registry add General` is the first line of the install
-    block. In an empty Julia depot, adding the BergmanLabRegistry first means
-    Julia never installs General on its own, and `add SmoreExamples` then
-    fails to resolve the dependencies that live in General. (Pull request #21.)
-
 ## First steps
 
 !!! tierbrief

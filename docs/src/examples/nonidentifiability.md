@@ -68,10 +68,3 @@ Main.rendered_notebook_note("nonidentifiability.jl")
     [Logistic growth pipeline](logistic_growth_pipeline.md) page). The CM
     output has no noise added to its mean, so the fit lands on the true ``K``
     even though the data do not constrain it.
-
-!!! tierjournal "2026-06-23 — The short window gets its own notebook"
-    Decided: the exponential-phase window, on which ``K`` is not identifiable,
-    is shown in a notebook of its own, and `logistic_growth_pipeline.jl` uses
-    a window that runs to saturation.
-    Until then the main notebook used the short window, so its first profile
-    had an open CI side. (Pull request #10.)
