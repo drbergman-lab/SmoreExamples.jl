@@ -151,9 +151,9 @@ using SmoreExamples
     opens, Pluto prints the address, which you can reach through SSH port
     forwarding. `run_example` serves on Pluto's default host and port and
     tries to open a browser; to pick the port or host, or to stop the browser
-    attempt, start Pluto yourself. Copy the notebook first: the files of an installed
-    package are read-only, and Pluto saves into the notebook file while it
-    runs. Pluto.jl is installed together with SmoreExamples.jl, but
+    attempt, start Pluto yourself. Copy the notebook first: the files of an
+    installed package are read-only, and Pluto saves into the notebook file
+    while it runs. Pluto.jl is installed together with SmoreExamples.jl, but
     `import Pluto` needs it in your active environment, so add it there
     (`pkg> add Pluto`). Pluto's package manager installs the notebook's
     packages exactly as it does under `run_example`.
