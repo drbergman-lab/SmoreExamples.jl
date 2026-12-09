@@ -1,6 +1,6 @@
 # AGENTS.md — SmoreExamples.jl
 
-SmoreExamples.jl ships five Pluto notebooks that demonstrate the Smore packages (Smore.jl, which loads SmoreBase.jl, SmoreFit.jl and SmoreGSA.jl), and two exported functions to list and open them. It has no modelling code. The whole package is `src/SmoreExamples.jl`; the notebooks are `examples/*.jl`.
+SmoreExamples.jl ships five Pluto notebooks that demonstrate the Smore packages (Smore.jl, which loads SmoreBase.jl, SmoreFit.jl and SmoreGSA.jl), and two exported functions to list and open them. It has no modeling code. The whole package is `src/SmoreExamples.jl`; the notebooks are `examples/*.jl`.
 
 Entry points:
 
@@ -56,6 +56,7 @@ The BergmanLabRegistry must be installed for any of these: `pkg> registry add ht
 - Function names in this package are `snake_case` (`run_example`, `list_examples`); internal helpers start with an underscore (`_example_title`). The other Smore packages use `camelCase` for functions. Do not rename either: both are exported API.
 - Types are `PascalCase`; files are `snake_case.jl`.
 - Documentation follows the tiered format: `!!! tierbrief`, `!!! tierfull`, then the code, then `!!! tierdev`, in that order within a section, and never a code block inside a tier block. `tierAssets` in `docs/make.jl` warns during the build when the order is wrong.
+- Tier blocks go on the pages under `docs/src/` only, never in a docstring: the REPL prints them literally. A docstring runs signature, summary, arguments, return value, `# Examples`, then `# Extended help`, which `?name` leaves out and `??name` shows. Notes for maintainers go under `## Developer notes` inside the extended help.
 - Terms: "complex model (CM)", "surrogate model (SM)", "CM parameter set", "prior range", "confidence interval (CI)" with "open" or "bounded" sides. Package names carry ".jl" in prose.
 
 ## Sharp edges

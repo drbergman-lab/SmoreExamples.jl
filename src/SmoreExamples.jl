@@ -133,12 +133,15 @@ julia> list_examples()
 Launch one with, e.g., `run_example("cm_posterior_pipeline.jl")`.
 ```
 
-!!! tierdev
-    The title is the first `# ` heading inside a `md\"\"\"` block of the
-    notebook file, read as text by `_example_title`; the notebook is not run.
-    This doctest pins the list, so it fails when a notebook is added, removed
-    or retitled: update it together with the notebook's page under
-    `docs/src/examples/` and the table in `README.md`.
+# Extended help
+
+## Developer notes
+
+For anyone adding, removing or retitling a notebook: the title is the first
+`# ` heading inside a `md\"\"\"` block of the notebook file, read as text by
+`_example_title`; the notebook is not run. This doctest pins the list, so it
+fails when a notebook is added, removed or retitled: update it together with
+the notebook's page under `docs/src/examples/` and the table in `README.md`.
 """
 function list_examples()
     files = sort!(filter(f -> endswith(f, ".jl"), readdir(examplesdir())))
@@ -181,15 +184,19 @@ using SmoreExamples
 run_example("nonidentifiability.jl"; dir = "smore_notebooks")
 ```
 
-!!! tierdev
-    `name` is joined to `dir` and handed to `Pluto.run(notebook = ...)` without
-    a check against [`list_examples`](@ref), so a name that is not a bundled
-    file fails inside Pluto with a `SystemError`. `run_example` also passes a
-    `workspace_custom_startup_expr` that activates and instantiates the
-    SmoreExamples.jl project in the notebook process. With Pluto's package
-    manager on, which it is for the bundled notebooks because none of them
-    calls `Pkg.activate`, Pluto then switches the process to the notebook's own
-    environment, and that is the environment the cells run in.
+# Extended help
+
+## Developer notes
+
+For anyone changing `run_example` or the notebooks: `name` is joined to `dir`
+and handed to `Pluto.run(notebook = ...)` without a check against
+[`list_examples`](@ref), so a name that is not a bundled file fails inside
+Pluto with a `SystemError`. `run_example` also passes a
+`workspace_custom_startup_expr` that activates and instantiates the
+SmoreExamples.jl project in the notebook process. With Pluto's package
+manager on, which it is for the bundled notebooks because none of them
+calls `Pkg.activate`, Pluto then switches the process to the notebook's own
+environment, and that is the environment the cells run in.
 """
 function run_example(name::AbstractString = "logistic_growth_pipeline.jl";
                      dir::Union{AbstractString, Nothing} = nothing)
