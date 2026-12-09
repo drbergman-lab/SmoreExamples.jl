@@ -26,7 +26,7 @@ md"""
 
 A parameter is **identifiable** when the data constrain it. When they do not,
 its profile likelihood stays **flat**, the confidence interval is unbounded, and
-predictions fan out in the unconstrained direction. Recognising this pattern is
+predictions fan out in the unconstrained direction. Recognizing this pattern is
 essential — a tight point estimate with an unbounded CI is a warning, not a
 result.
 
@@ -103,7 +103,7 @@ md"""
 
 `fitSurrogate` still returns a point estimate for both parameters. The growth
 rate is recovered accurately; the carrying-capacity estimate is whatever value
-the optimiser happens to settle on, because the likelihood barely changes as $K$
+the optimizer happens to settle on, because the likelihood barely changes as $K$
 varies. **A point estimate alone cannot reveal this — we need the UQ step below.**
 """
 
@@ -132,7 +132,7 @@ plot(SMFitPlot(sm, data, result))
 md"""
 ## 4  Profile likelihood reveals the non-identifiability
 
-We profile each parameter (fix it on a grid, re-optimise the rest, record the
+We profile each parameter (fix it on a grid, re-optimize the rest, record the
 profile log-likelihood). For an identifiable parameter the profile peaks at the
 MLE and crosses the Wilks threshold on both sides, giving a finite CI. For a
 non-identifiable one it stays flat, and no threshold crossing exists — the
@@ -202,7 +202,7 @@ md"""
   reports a `K` value regardless; only the profile likelihood reveals that the
   data barely constrain it, so it shouldn't be interpreted as an estimate of the
   true `K`.
-- **The prediction envelope localises the problem.** A band that is tight inside
+- **The prediction envelope localizes the problem.** A band that is tight inside
   the data window but fans out beyond it points directly at the unconstrained
   parameter.
 

@@ -2,16 +2,43 @@
 CurrentModule = SmoreExamples
 ```
 
-# SmoreExamples
+# SmoreExamples.jl
 
-Documentation for [SmoreExamples](https://github.com/drbergman-lab/SmoreExamples.jl).
+SmoreExamples.jl bundles five [Pluto](https://plutojl.org) notebooks that run the Smore pipeline on small synthetic problems.
 
-A bundle of runnable [Pluto](https://plutojl.org) notebooks demonstrating the
-SmoreVerse modeling pipeline.
+!!! tierbrief
+    Install the package, call [`list_examples`](@ref) to see the notebooks, and
+    open one with [`run_example`](@ref). Each notebook also has a page on this
+    site with a rendered copy, so you can read it without installing anything.
+
+!!! tierfull
+    The Smore packages put a fast surrogate model (SM) in the place of a slow
+    complex model (CM). The SM is fitted to CM output at each CM parameter set,
+    and the fitted SM parameters, with their confidence intervals (CIs), are
+    then compared with data or analyzed for sensitivity. SmoreExamples.jl
+    holds the notebooks, each a complete worked example that runs in about
+    half a minute on a laptop once its packages are installed, and two
+    functions that list and open them. The modeling code the notebooks call
+    is in the Smore packages.
+
+## Where the notebooks sit in the pipeline
+
+!!! tierbrief
+    The pipeline is: CM output and data → fit the SM (SmoreBase.jl) → profile
+    the SM parameters (SmoreBase.jl) → posterior on CM parameters (SmoreFit.jl)
+    or sensitivity (SmoreGSA.jl). Smore.jl loads the three packages, and every
+    notebook starts with `using Smore`.
+
+| Pipeline step | Package | Notebook |
+|---|---|---|
+| CM output and data → fit the SM | SmoreBase.jl | [Logistic growth pipeline](examples/logistic_growth_pipeline.md); with a user-defined data container, [Custom CM data](examples/single_obs_custom_data.md); with a user-defined loss, [Custom loss](examples/replicate_runs_custom_loss.md) |
+| Profile the SM parameters | SmoreBase.jl | [Logistic growth pipeline](examples/logistic_growth_pipeline.md); when a CI side is open, [Non-identifiability](examples/nonidentifiability.md) |
+| Posterior on CM parameters | SmoreFit.jl | [CM posterior pipeline](examples/cm_posterior_pipeline.md) |
+| Sensitivity | SmoreGSA.jl | [Logistic growth pipeline](examples/logistic_growth_pipeline.md) |
 
 ## Installation
 
-SmoreExamples requires Julia 1.10.10 or later. It is registered in the [BergmanLabRegistry](https://github.com/drbergman-lab/BergmanLabRegistry), which you add once per Julia installation together with Julia's General registry (Julia adds General by itself only when no other registry is installed). In the Julia REPL, press `]` to enter the package manager, then run:
+SmoreExamples.jl requires Julia 1.10.10 or later. It is registered in the [BergmanLabRegistry](https://github.com/drbergman-lab/BergmanLabRegistry), which you add once per Julia installation. In the Julia REPL, press `]` to reach the `pkg>` prompt, then run the lines below. The first line is needed only on a new Julia installation, which does not yet have Julia's General registry.
 
 ```
 pkg> registry add General
@@ -21,31 +48,45 @@ pkg> add SmoreExamples
 
 `add SmoreExamples` installs [Smore.jl](https://github.com/drbergman-lab/Smore.jl) and [Pluto.jl](https://plutojl.org) with it.
 
-## Available examples
+## First steps
 
-Call [`list_examples`](@ref) to see every bundled notebook and its title:
+!!! tierbrief
+    `list_examples` shows the bundled notebooks. `run_example` opens one in
+    your web browser.
+
+!!! tierfull
+    Start with `logistic_growth_pipeline.jl`, which goes through the fit, the
+    profile, the sampling and the sensitivity analysis in order. The first
+    time a notebook opens, Pluto installs the packages the notebook loads,
+    which takes several minutes; after that a notebook runs in about half
+    a minute.
+    [Running the notebooks](man/running.md) has the details.
 
 ```@example
-using SmoreExamples # hide
+using SmoreExamples
 list_examples()
 ```
 
-Open any of them in Pluto with [`run_example`](@ref):
-
 ```julia
-using SmoreExamples
-run_example("cm_posterior_pipeline.jl")
+run_example("logistic_growth_pipeline.jl")
 ```
 
-The notebooks are copied to a temporary directory (pass `dir = "/your/path"` to
-keep edits) and opened with the `SmoreExamples` project activated. Omit the name
-to open `logistic_growth_pipeline.jl`.
+## Where next
 
-## API
+- [Running the notebooks](man/running.md): list them, open one, keep your edits.
+- The notebooks, in reading order:
+  [Logistic growth pipeline](examples/logistic_growth_pipeline.md),
+  [Non-identifiability](examples/nonidentifiability.md),
+  [CM posterior pipeline](examples/cm_posterior_pipeline.md),
+  [Custom CM data](examples/single_obs_custom_data.md),
+  [Custom loss](examples/replicate_runs_custom_loss.md).
+- [API reference](api.md): `list_examples` and `run_example`.
 
-```@index
-```
+## Related packages
 
-```@autodocs
-Modules = [SmoreExamples]
-```
+| Package | What it does | Documentation |
+|---|---|---|
+| Smore.jl | Loads SmoreBase.jl, SmoreFit.jl and SmoreGSA.jl with one `using Smore` | <https://drbergman-lab.github.io/Smore.jl/stable/> |
+| SmoreBase.jl | CM data, SMs, fitting the SM, profiling the SM parameters | <https://drbergman-lab.github.io/SmoreBase.jl/stable/> |
+| SmoreFit.jl | Posterior on CM parameters from data | <https://drbergman-lab.github.io/SmoreFit.jl/stable/> |
+| SmoreGSA.jl | Global sensitivity of SM outputs to CM parameters | <https://drbergman-lab.github.io/SmoreGSA.jl/stable/> |
