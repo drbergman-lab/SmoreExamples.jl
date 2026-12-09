@@ -60,7 +60,7 @@ Main.rendered_notebook_note("cm_posterior_pipeline.jl")
 | 4 Build the Posterior | Calls `buildPosterior` with the SM and the data, then with an `SMFitProblem`, and checks that the scores agree | `buildPosterior`, `SMFitProblem` |
 | 5 Visualize the Posterior on the CM Grid | Heat map of the scores on the grid, with the accepted CM parameter sets marked | `scoreGrid` |
 | 6 Bridge-Method Comparison | Repeats `buildPosterior` with `bridge = :box_overlap`, `:data_trace_in_box` and `:symmetric_trace` | `buildPosterior`, `scoreGrid` |
-| 7 Graded Posterior | Normalises the scores to weights and maps them onto the grid | `posteriorWeights`, `reshapeToGrid` |
+| 7 Graded Posterior | Normalizes the scores to weights and maps them onto the grid | `posteriorWeights`, `reshapeToGrid` |
 | 8 Interior Queries | Scores a 40 × 40 grid of CM parameter values and single points; applies the default and other thresholds | `posteriorScore`, `inPosterior` |
 | 9 Wrap-Up | Table of the whole pipeline and things to try | |
 

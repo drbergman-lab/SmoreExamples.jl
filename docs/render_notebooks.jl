@@ -26,7 +26,7 @@ const RENDER_OUT = joinpath(@__DIR__, "src", "rendered")
 const RENDER_VERSIONS = joinpath(RENDER_OUT, "versions.toml")
 const RENDER_PACKAGES = ["Smore", "SmoreBase", "SmoreFit", "SmoreGSA", "Plots", "Distributions"]
 
-# Hash of a notebook's text with line endings normalised. docs/make.jl computes
+# Hash of a notebook's text with line endings normalized. docs/make.jl computes
 # the same hash and stops the build when a notebook has changed since its
 # rendered copy was made. Keep the two definitions identical.
 notebook_sha256(path) = bytes2hex(SHA.sha256(replace(read(path, String), "\r\n" => "\n")))

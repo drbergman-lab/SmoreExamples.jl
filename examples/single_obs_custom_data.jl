@@ -161,7 +161,7 @@ prob = SMFitProblem(sm, data, prior)
 md"""
 ## 5  Fitting the SM
 
-`SMFitProblem` bundles the SM, data, and prior. `fitSurrogate` then minimises
+`SMFitProblem` bundles the SM, data, and prior. `fitSurrogate` then minimizes
 the Gaussian NLL between the SM prediction and our custom data, calling `_mean`
 and `_sd` on each slice — no `loss` keyword needed.
 """

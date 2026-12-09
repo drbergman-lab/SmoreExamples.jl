@@ -26,7 +26,7 @@ md"""
 
 **SmoreVerse** sits between a slow, expensive *complex model* (CM) and the
 real world. A fast *surrogate model* (SM) is trained on CM-generated output,
-then used as a proxy for fitting to data and for analysing CM behaviour.
+then used as a proxy for fitting to data and for analyzing CM behavior.
 
 This notebook walks through `SmoreBase`'s fit/UQ/sampling pipeline and
 `SmoreGSA`'s sensitivity analysis, using **logistic growth** as a toy SM:
@@ -64,7 +64,7 @@ $$y(t) = \frac{K}{1 + \left(\frac{K}{y_0} - 1\right) e^{-r t}}, \qquad y_0 = 0.0
 
 with true parameters $r = 0.6$ and $K = 4.0$. `CMData` holds the mean ($\mu$)
 and standard deviation ($\sigma$) of CM output across stochastic replicates,
-at each time point; the constructor normalises any input array to the
+at each time point; the constructor normalizes any input array to the
 canonical 4-D shape `[n_times × n_variables × n_conditions × n_cm_param_sets]`.
 In a real workflow, $\mu$ and $\sigma$ would come from many CM replicate runs.
 """
@@ -136,7 +136,7 @@ constructor builds independent `Uniform(lower, upper)` distributions; custom
 `Distributions.jl` distributions can also be supplied.
 
 The prior serves two roles:
-- **Optimisation bounds** — passed to the bounded LBFGS solver in `fitSurrogate`.
+- **Optimization bounds** — passed to the bounded LBFGS solver in `fitSurrogate`.
 - **Profile sweep range** — defines the grid endpoints for each profile likelihood curve.
 """
 
@@ -186,7 +186,7 @@ After fitting we quantify uncertainty using **profile likelihood** (Wilks' theor
 For each parameter $\theta_i$:
 
 1. Sweep a grid of values across the prior range.
-2. At each grid point, **fix** $\theta_i$ and **re-optimise** all remaining parameters.
+2. At each grid point, **fix** $\theta_i$ and **re-optimize** all remaining parameters.
 3. Record the profile log-likelihood $\text{PL}(\theta_i)$.
 4. The $95\%$ confidence interval is $\{\theta_i : \text{PL}(\theta_i) \ge L^* - \tfrac{1}{2}\chi^2_{1,0.95}\}$, where $L^*$ is the log-likelihood at the MLE.
 
@@ -376,7 +376,7 @@ EFAST decomposes output variance into contributions from each CM parameter:
 - **S1** — first-order index: fraction of variance explained by `cm_r` alone.
 - **ST** — total-order index: fraction including all interactions involving `cm_r`.
 
-The default `outputFn` summarises each prediction by its **last** time point.
+The default `outputFn` summarizes each prediction by its **last** time point.
 Because our window runs out to saturation, that value is $y(T) \approx K$, so we
 expect `cm_K` to dominate the variance and `cm_r` to contribute very little. The
 complementary picture — `cm_r` dominating an *early*-time output — appears in

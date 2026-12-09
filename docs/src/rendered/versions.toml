@@ -21,9 +21,9 @@ SmoreBase = "0.5.2"
 SmoreFit = "0.8.0"
 SmoreGSA = "0.5.0"
 julia = "1.13.4"
-rendered = "2026-12-07"
-seconds = 27
-source_sha256 = "0ae85c65bef7f12afbf2ea5c63379fc22c5595e0d3d98ff1b691d8bbd7e43912"
+rendered = "2026-12-09"
+seconds = 60
+source_sha256 = "c14468f4b63041a0498d8c3740017aa841085767e6fe6925ed3867853068ca56"
 
 ["nonidentifiability.jl"]
 Distributions = "0.25.136"
@@ -34,9 +34,9 @@ SmoreBase = "0.5.2"
 SmoreFit = "0.8.0"
 SmoreGSA = "0.5.0"
 julia = "1.13.4"
-rendered = "2026-12-07"
-seconds = 24
-source_sha256 = "184e090429e60bc39d6d88b2124debf2cc71fdbb0167e36741d43b45a60c6380"
+rendered = "2026-12-09"
+seconds = 22
+source_sha256 = "1acd556188142cff34b53168731619000da7ca1ed7f3d2fad9635259b1137571"
 
 ["replicate_runs_custom_loss.jl"]
 Distributions = "0.25.136"
@@ -60,6 +60,6 @@ SmoreBase = "0.5.2"
 SmoreFit = "0.8.0"
 SmoreGSA = "0.5.0"
 julia = "1.13.4"
-rendered = "2026-12-07"
-seconds = 24
-source_sha256 = "9f751a20f01935c3d5cc6b4c6c1368b1bc16037411753cc51e78dc4125ad17aa"
+rendered = "2026-12-09"
+seconds = 22
+source_sha256 = "a1cdef0e6d421ffd9885183522fbded38ec17ae1d1d855727275b333779fbd0a"
