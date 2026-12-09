@@ -147,10 +147,10 @@ using SmoreExamples
     `Pluto.run`.
 
 !!! tierfull
-    `run_example` always tries to open a browser and always serves on
-    Pluto's default host and port. On a remote computer it still works: when
-    no browser opens, Pluto prints the address, which you can reach through
-    SSH port forwarding. To pick the port or host, or to stop the browser
+    On a remote computer `run_example` works as it is: when no browser
+    opens, Pluto prints the address, which you can reach through SSH port
+    forwarding. `run_example` serves on Pluto's default host and port and
+    tries to open a browser; to pick the port or host, or to stop the browser
     attempt, start Pluto yourself. Copy the notebook first: the files of an installed
     package are read-only, and Pluto saves into the notebook file while it
     runs. Pluto.jl is installed together with SmoreExamples.jl, but

@@ -15,10 +15,11 @@ SmoreExamples.jl bundles five [Pluto](https://plutojl.org) notebooks that run th
     The Smore packages put a fast surrogate model (SM) in the place of a slow
     complex model (CM). The SM is fitted to CM output at each CM parameter set,
     and the fitted SM parameters, with their confidence intervals (CIs), are
-    then compared with data or analysed for sensitivity. SmoreExamples.jl has
-    no modelling code of its own. It holds the notebooks, each a complete
-    worked example that runs in about half a minute on a laptop once its
-    packages are installed, and two functions that list and open them.
+    then compared with data or analyzed for sensitivity. SmoreExamples.jl
+    holds the notebooks, each a complete worked example that runs in about
+    half a minute on a laptop once its packages are installed, and two
+    functions that list and open them. The modeling code the notebooks call
+    is in the Smore packages.
 
 ## Where the notebooks sit in the pipeline
 
