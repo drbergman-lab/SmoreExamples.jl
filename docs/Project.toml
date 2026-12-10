@@ -6,3 +6,4 @@ SmoreExamples = "6350f8a7-223e-46b9-a8d9-8cdf5ad5c457"
 [compat]
 Documenter = "1.17.0"
 DocumenterTiers = "0.1"
+SmoreExamples = "1"
