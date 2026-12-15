@@ -8,9 +8,9 @@ SmoreBase = "0.5.2"
 SmoreFit = "0.8.0"
 SmoreGSA = "0.5.0"
 julia = "1.13.4"
-rendered = "2026-12-07"
-seconds = 35
-source_sha256 = "97cc169cbaab4442c31e84b1bac0c26fc4514c67c7e641b9a0be1e4105ca91ee"
+rendered = "2026-12-09"
+seconds = 44
+source_sha256 = "5fe419d35e2ae4f68990b313566908100c309be15c1e010539881fc424e0770b"
 
 ["logistic_growth_pipeline.jl"]
 Distributions = "0.25.136"
