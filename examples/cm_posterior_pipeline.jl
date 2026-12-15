@@ -256,7 +256,7 @@ let
 		xlabel = "cm_a", ylabel = "cm_b",
 		title = "Posterior score on the CM grid (:box_overlap)", legend = :topright)
 
-	# All CM param_sets (small grey dots) to show grid layout.
+	# All CM param_sets (small gray dots) to show grid layout.
 	scatter!(plt, cm_params[:, 1], cm_params[:, 2];
 		markercolor = :black, markeralpha = 0.25, markersize = 3, label = "")
 
