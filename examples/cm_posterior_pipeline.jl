@@ -469,6 +469,17 @@ Same upstream cost, two complementary downstream answers.
   to `:box_overlap`'s.
 """
 
+# ╔═╡ 00000000-0000-0000-0000-000000000001
+PLUTO_PROJECT_TOML_CONTENTS = """
+[deps]
+Plots = "91a5bcdd-55d7-5caf-9e0b-520d859cae80"
+Smore = "23b2bb2a-7f74-494c-9af6-5faea0e0a514"
+
+[compat]
+Plots = "1"
+Smore = "0.9"
+"""
+
 # ╔═╡ Cell order:
 # ╟─00000001-0000-0000-0000-000000000000
 # ╟─00000002-0000-0000-0000-000000000000
@@ -504,3 +515,4 @@ Same upstream cost, two complementary downstream answers.
 # ╟─00000022-0000-0000-0000-000000000000
 # ╠═00000023-0000-0000-0000-000000000000
 # ╟─00000024-0000-0000-0000-000000000000
+# ╟─00000000-0000-0000-0000-000000000001

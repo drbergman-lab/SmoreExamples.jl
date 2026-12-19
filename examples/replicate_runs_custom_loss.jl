@@ -280,6 +280,21 @@ Everything downstream — profile likelihood, prediction sampling — works unch
 is a drop-in replacement for `GaussianNLL` everywhere in the pipeline.
 """
 
+# ╔═╡ 00000000-0000-0000-0000-000000000001
+PLUTO_PROJECT_TOML_CONTENTS = """
+[deps]
+Distributions = "31c24e10-a181-5473-b8eb-7969acd0382f"
+Plots = "91a5bcdd-55d7-5caf-9e0b-520d859cae80"
+Random = "9a3f8284-a2c9-5f02-9a11-845980a1fd5c"
+Smore = "23b2bb2a-7f74-494c-9af6-5faea0e0a514"
+Statistics = "10745b16-79ce-11e8-11f9-7d13ad32a3b2"
+
+[compat]
+Distributions = "0.25"
+Plots = "1"
+Smore = "0.9"
+"""
+
 # ╔═╡ Cell order:
 # ╟─00000001-0000-0000-0000-000000000000
 # ╟─00000002-0000-0000-0000-000000000000
@@ -312,3 +327,4 @@ is a drop-in replacement for `GaussianNLL` everywhere in the pipeline.
 # ╠═0000001e-0000-0000-0000-000000000000
 # ╠═0000001f-0000-0000-0000-000000000000
 # ╟─00000020-0000-0000-0000-000000000000
+# ╟─00000000-0000-0000-0000-000000000001

@@ -32,7 +32,7 @@ Where each part of SmoreExamples.jl lives, what happens when a notebook is opene
 3. With a temporary destination, a warning says that edits will be lost.
 4. The path of the requested notebook is printed, and `Pluto.run(notebook = path, workspace_custom_startup_expr = startup)` starts the server. `startup` is `import Pkg; Pkg.activate(<package folder>); Pkg.instantiate()`.
 5. Pluto opens the notebook and starts a process for it, which runs `startup`.
-6. Pluto's package manager reads the notebook's `using` lines, builds an environment for the notebook with Smore.jl, Plots.jl and, in four of the five notebooks, Distributions.jl, installs what is missing, and makes that environment the active one in the notebook process.
+6. Pluto's package manager reads the notebook's project cell (`PLUTO_PROJECT_TOML_CONTENTS`), which lists Smore.jl, Plots.jl and, in four of the five notebooks, Distributions.jl, Random and Statistics, with `[compat]` bounds that hold Smore.jl to the version this release was written for. It resolves that environment, installs what is missing, and makes it the active one in the notebook process.
 7. The cells run. Pluto writes the environment into the notebook copy.
 
 !!! tierdev
@@ -96,7 +96,7 @@ Where each part of SmoreExamples.jl lives, what happens when a notebook is opene
     notebooks it complements.
 
 1. Write the notebook in Pluto, outside the repository. Start it with a `md"""` cell whose first line is the `# ` title, and load packages with plain `using` lines.
-2. Copy it to `examples/<name>.jl` without the two environment cells Pluto appended (the ones that define `PLUTO_PROJECT_TOML_CONTENTS` and `PLUTO_MANIFEST_TOML_CONTENTS`), and remove their two lines from the cell order at the end of the file.
+2. Copy it to `examples/<name>.jl`. Keep the project cell Pluto appended (it defines `PLUTO_PROJECT_TOML_CONTENTS`) and set its `[compat]` to the bounds in `Project.toml` (`Smore = "0.9"`, `Plots = "1"`, `Distributions = "0.25"`). Remove the manifest cell (it defines `PLUTO_MANIFEST_TOML_CONTENTS`) and its line in the cell order at the end of the file.
 3. Update the doctests in the docstrings of `ExampleInfo`, `ExampleList` and `list_examples` in `src/SmoreExamples.jl`.
 4. Add the notebook to the table in `README.md`.
 5. Write `docs/src/examples/<name>.md` after one of the existing pages, add it to `pages` in `docs/make.jl`, and add it to the tables in `docs/src/index.md` and `docs/src/man/running.md`.

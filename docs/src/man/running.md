@@ -59,10 +59,12 @@ examples[3].file, examples[3].title
     server runs: the notebook is used in the browser, and `Ctrl+C` in the REPL
     stops the server.
 
-    Pluto's package manager gives each notebook an environment of its own.
-    The first time a notebook runs, Pluto installs the packages that the
-    notebook loads into that environment: Smore.jl, Plots.jl and, in four of
-    the five notebooks, Distributions.jl. That can take several minutes.
+    Pluto's package manager gives each notebook an environment of its own,
+    set out in the notebook file, which holds Smore.jl to the version the
+    notebook was written for. The first time a notebook runs, Pluto installs
+    the packages that the notebook loads into that environment: Smore.jl,
+    Plots.jl and, in four of the five notebooks, Distributions.jl. That can
+    take several minutes.
     Smore.jl comes from the BergmanLabRegistry, so the registry must be
     installed, which it is after the
     [installation steps](../index.md#Installation). After that first run, a
@@ -87,12 +89,13 @@ run_example("cm_posterior_pipeline.jl")
     cell runs (checked with Pluto 1.1.0: `Base.active_project()` in the
     notebook process is a `pkg_envs` folder in Pluto's scratch space, and
     `LOAD_PATH` is `["@", "@stdlib"]`). Two things follow. The package
-    versions a notebook runs with are the newest the installed registries
-    allow, not those the `[compat]` section of SmoreExamples.jl's
-    `Project.toml` allows. And the `Pkg.instantiate()` call writes a
-    `Manifest.toml` into the SmoreExamples.jl package folder. Every later
-    notebook process reads it and instantiates from it again when the startup
-    expression runs, although no notebook cell runs in that environment.
+    versions a notebook runs with are the newest that the `[compat]` section
+    of the notebook's own project cell (`PLUTO_PROJECT_TOML_CONTENTS`)
+    allows, which matches SmoreExamples.jl's `Project.toml`. And the
+    `Pkg.instantiate()` call writes a `Manifest.toml` into the
+    SmoreExamples.jl package folder. Every later notebook process reads it and
+    instantiates from it again when the startup expression runs, although no
+    notebook cell runs in that environment.
 
 ## Keep your edits
 
