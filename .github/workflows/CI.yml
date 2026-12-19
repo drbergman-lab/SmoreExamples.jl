@@ -82,3 +82,39 @@ jobs:
           using SmoreExamples
           DocMeta.setdocmeta!(SmoreExamples, :DocTestSetup, :(using SmoreExamples); recursive=true)
           doctest(SmoreExamples)
+  notebooks:
+    name: Notebooks
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      actions: write # needed to allow julia-actions/cache to proactively delete old caches that it has created
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+      - uses: julia-actions/setup-julia@v3
+        with:
+          version: '1'
+      - uses: julia-actions/cache@v3
+        with:
+          cache-artifacts: true
+          cache-packages: true
+          cache-registries: false
+      - name: Add BergmanLabRegistry
+        run: julia -e 'import Pkg; Pkg.Registry.add("General"); Pkg.Registry.add(Pkg.RegistrySpec(url="https://github.com/drbergman-lab/BergmanLabRegistry.git"))'
+      - uses: julia-actions/julia-buildpkg@v1
+      # Runs every notebook headless in its own Pluto environment and fails when any cell
+      # errors. GKSwstype=100 lets Plots (GR) draw without a display.
+      - name: Run every notebook
+        env:
+          GKSwstype: '100'
+          SMOREEXAMPLES_QUIET: 'true'
+        run: |
+          julia --project=. -e 'import Pkg; Pkg.instantiate()'
+          julia --project=. --color=yes docs/render_notebooks.jl
+      # The rendered copies, ready to commit to docs/src/rendered/ after a notebook changes.
+      - name: Upload the rendered copies
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rendered-notebooks
+          path: docs/src/rendered/

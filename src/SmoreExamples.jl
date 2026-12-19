@@ -158,10 +158,11 @@ Copies every bundled notebook to `dir`, starts a Pluto server, and opens the
 copy of `name` in the default web browser. The call does not return while the
 server runs; stop the server with `Ctrl+C`, after which it returns `nothing`.
 
-Pluto's package manager gives each notebook an environment of its own. The first
-time a notebook runs, Pluto installs the packages the notebook loads (Smore.jl,
-Plots.jl and, in most notebooks, Distributions.jl) into that environment, which
-can take several minutes. Smore.jl comes from the BergmanLabRegistry, so that
+Pluto's package manager gives each notebook an environment of its own, set out
+in the notebook file, which holds Smore.jl to the version the notebook was
+written for. The first time a notebook runs, Pluto installs the packages the
+notebook loads (Smore.jl, Plots.jl and, in most notebooks, Distributions.jl) into
+that environment, which can take several minutes. Smore.jl comes from the BergmanLabRegistry, so that
 registry must be installed, as it is after installing SmoreExamples.jl.
 
 # Arguments
