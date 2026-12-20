@@ -34,7 +34,7 @@ The BergmanLabRegistry must be installed for any of these: `pkg> registry add ht
 | `test/runtests.jl` | Tests of `list_examples` and `_example_title`. They do not run notebooks |
 | `docs/make.jl` | Site build; defines `rendered_notebook_note`, called from `@eval` blocks on the notebook pages. Passes `tierAssets(@__DIR__)` from DocumenterTiers.jl as the site's assets: it writes `docs/src/assets/tiers.css` and `docs/src/assets/tiers.js` (both git-ignored), returns them as the assets, and warns when tier blocks on a page are out of order (brief, full, dev) or use an unknown tier name |
 | `docs/Project.toml` | The docs environment: Documenter.jl, DocumenterTiers.jl (the depth selector, <https://github.com/drbergman-lab/DocumenterTiers.jl>) and SmoreExamples.jl |
-| `docs/render_notebooks.jl` | Writes `docs/src/rendered/<name>.html` and `docs/src/rendered/versions.toml`. Not run by `make.jl`; its output is committed |
+| `docs/render_notebooks.jl` | Writes `docs/src/rendered/<name>.html` and `docs/src/rendered/versions.toml`. CI's docs job runs it before `make.jl`; its output is git-ignored |
 | `docs/src/examples/<name>.md` | One page per notebook |
 
 ## Invariants
@@ -45,12 +45,12 @@ The BergmanLabRegistry must be installed for any of these: `pkg> registry add ht
 - Only notebooks go in `examples/`. A notebook's first `md"""` cell starts with a `# ` heading, which is its title in `list_examples`.
 - No notebook cell calls `Pkg.activate`, `Pkg.add` or `Pkg.develop`. That would turn off Pluto's package manager, which is what installs Plots.jl for the notebooks.
 - Each notebook is committed with Pluto's project cell (`PLUTO_PROJECT_TOML_CONTENTS`) and without the manifest cell (`PLUTO_MANIFEST_TOML_CONTENTS`). The project cell lists the packages of the notebook's `using` lines, and its `[compat]` holds Smore.jl to the same bound as `Project.toml`. When that bound changes, change it in all five project cells. Opening a file under `examples/` in Pluto rewrites it with a manifest cell: work on a copy.
-- CI's `notebooks` job runs `docs/render_notebooks.jl` on every push and pull request. It fails when a cell errors, and uploads `docs/src/rendered/` as the artifact `rendered-notebooks`, which can be committed in place of rendering locally.
-- After any change to a file in `examples/`, run `docs/render_notebooks.jl` for it and commit the output. `docs/make.jl` compares a hash of each notebook with `docs/src/rendered/versions.toml` and fails when they differ.
+- CI's docs job runs `docs/render_notebooks.jl` on every push and pull request, before `docs/make.jl`. It fails when a cell errors, so every notebook runs on each build and the published copies match the notebooks.
+- Do not commit `docs/src/rendered/`. To build the docs locally, run `docs/render_notebooks.jl` first: `docs/make.jl` stops when a copy is missing, or when a notebook's hash differs from the one in `docs/src/rendered/versions.toml`.
 - After adding, removing or retitling a notebook, update the doctests in the docstrings of `ExampleInfo` (it pins the first notebook), `ExampleList` and `list_examples`, the table in `README.md`, `pages` in `docs/make.jl`, and the tables in `docs/src/index.md` and `docs/src/man/running.md`. The steps are in `docs/src/dev/architecture.md`, section "Adding a notebook".
 - The architecture page is hidden from the sidebar below the Dev depth by the default `gates` keyword of `tierAssets`, `["dev/architecture" => :dev]`, which hides every sidebar link whose URL contains `/dev/architecture`, except the link to the page being read. A further Dev-only page needs its own entry in `gates` in `docs/make.jl`; without one it shows at every depth. Gate pages, not the `dev` directory: the development version of the site is deployed under `<root>/dev/`, so `"dev" => :dev` would match every link of that version.
 - Do not add copies of the selector's files (`tiers.css`, `tiers.js`, a tier-order check) to this repository. A change to the selector is made in DocumenterTiers.jl.
-- `docs/Manifest.toml`, `Manifest.toml`, `docs/build/`, `docs/src/assets/tiers.css` and `docs/src/assets/tiers.js` are git-ignored. Do not commit them.
+- `docs/Manifest.toml`, `Manifest.toml`, `docs/build/`, `docs/src/rendered/`, `docs/src/assets/tiers.css` and `docs/src/assets/tiers.js` are git-ignored. Do not commit them.
 
 ## Conventions
 

@@ -4,10 +4,9 @@
 # files and read versions.toml. versions.toml also holds a hash of each
 # notebook, which docs/make.jl checks so that a rendered copy cannot go stale.
 #
-# docs/make.jl does NOT run this: the five notebooks take about two minutes
-# with every package already installed, and Pluto installs each notebook's
-# packages from the registries while it runs. Run it by hand when a notebook or
-# a Smore package changes, then commit the output:
+# CI's docs job runs this before docs/make.jl, so the published copies are
+# made from the notebooks and packages of that build. The output is
+# git-ignored. To build the docs locally, run it first:
 #
 #     julia --project=. docs/render_notebooks.jl                       # all
 #     julia --project=. docs/render_notebooks.jl nonidentifiability.jl # one

@@ -4,6 +4,7 @@
 /Manifest*.toml
 /docs/Manifest*.toml
 /docs/build/
+/docs/src/rendered/
 
 .DS_Store
 .vscode/

@@ -180,8 +180,8 @@ Pluto.run(notebook = notebook, launch_browser = false, port = 1235)
     page with every cell and its output.
 
 !!! tierfull
-    The rendered copies are made ahead of time by running each notebook, and
-    each page states the package versions that ran it. Opening one needs an
+    The rendered copies are made by running each notebook every time this
+    site is built, and each page states the package versions that ran it. Opening one needs an
     internet connection, because the page loads Pluto's display code from the
     jsDelivr content delivery network.
 
@@ -197,6 +197,6 @@ Pluto.run(notebook = notebook, launch_browser = false, port = 1235)
     `docs/render_notebooks.jl` makes the copies. It runs each notebook in a
     `Pluto.ServerSession` with no browser, stops if a cell errors, writes
     `docs/src/rendered/<name>.html` with `Pluto.generate_html`, and records
-    the versions in `docs/src/rendered/versions.toml`. `docs/make.jl` does not
-    run it; the output is committed. Run it again after changing a notebook:
+    the versions in `docs/src/rendered/versions.toml`. CI runs it before
+    `docs/make.jl`; to build the site locally, run it first:
     `julia --project=. docs/render_notebooks.jl`.
