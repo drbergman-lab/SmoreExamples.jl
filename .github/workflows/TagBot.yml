@@ -18,4 +18,54 @@ jobs:
           # use a PAT with `workflow` scope instead of GITHUB_TOKEN.
           # See: https://github.com/JuliaRegistries/TagBot#commits-that-modify-workflow-files
           ssh: ${{ secrets.DOCUMENTER_KEY }}
-          registry: drbergman-lab/BergmanLabRegistry
+          registry: drbergman-lab/BergmanLabRegistry  # Attach the rendered notebooks (static HTML, every cell with its output) to the release
+  # that TagBot just made, so a reader can see what the notebooks produce without installing
+  # anything. Runs only when that release exists and has no .html assets yet.
+  notebook-assets:
+    needs: TagBot
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      actions: write # needed to allow julia-actions/cache to proactively delete old caches that it has created
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: Find this version's release
+        id: release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          tag="v$(grep -m1 '^version' Project.toml | cut -d'"' -f2)"
+          if gh release view "$tag" > /dev/null 2>&1 &&
+             ! gh release view "$tag" --json assets --jq '.assets[].name' | grep -q '\.html$'; then
+            git checkout "$tag"
+            echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: julia-actions/setup-julia@v3
+        if: steps.release.outputs.tag != ''
+        with:
+          version: '1'
+      - uses: julia-actions/cache@v3
+        if: steps.release.outputs.tag != ''
+        with:
+          cache-artifacts: true
+          cache-packages: true
+          cache-registries: false
+      - name: Add BergmanLabRegistry
+        if: steps.release.outputs.tag != ''
+        run: julia -e 'import Pkg; Pkg.Registry.add("General"); Pkg.Registry.add(Pkg.RegistrySpec(url="https://github.com/drbergman-lab/BergmanLabRegistry.git"))'
+      - name: Render the notebooks
+        if: steps.release.outputs.tag != ''
+        env:
+          GKSwstype: '100'
+          SMOREEXAMPLES_QUIET: 'true'
+        run: |
+          julia --project=. -e 'import Pkg; Pkg.instantiate()'
+          julia --project=. --color=yes docs/render_notebooks.jl
+      - name: Attach them to the release
+        if: steps.release.outputs.tag != ''
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh release upload "${{ steps.release.outputs.tag }}" docs/src/rendered/*.html

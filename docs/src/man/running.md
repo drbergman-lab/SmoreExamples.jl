@@ -199,4 +199,6 @@ Pluto.run(notebook = notebook, launch_browser = false, port = 1235)
     `docs/src/rendered/<name>.html` with `Pluto.generate_html`, and records
     the versions in `docs/src/rendered/versions.toml`. CI runs it before
     `docs/make.jl`; to build the site locally, run it first:
-    `julia --project=. docs/render_notebooks.jl`.
+    `julia --project=. docs/render_notebooks.jl`. The `notebook-assets` job in
+    `.github/workflows/TagBot.yml` runs it again at the release's tag after TagBot makes a
+    release, and attaches the HTML files to that release.

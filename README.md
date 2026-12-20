@@ -7,7 +7,7 @@
 
 SmoreExamples.jl bundles five [Pluto](https://plutojl.org) notebooks that run the Smore pipeline on small synthetic problems: fitting a surrogate model (SM) to the output of a complex model (CM), profiling the SM parameters, building a posterior on CM parameters from data, and a global sensitivity analysis. The package holds the notebooks and two functions, `list_examples` and `run_example`, that list and open them; the modeling code the notebooks call is in the Smore packages.
 
-The [documentation](https://drbergman-lab.github.io/SmoreExamples.jl/stable/) has a page for each notebook, with a rendered copy that can be read without installing anything.
+The [documentation](https://drbergman-lab.github.io/SmoreExamples.jl/stable/) has a page for each notebook, with a rendered copy that can be read without installing anything. Each [release](https://github.com/drbergman-lab/SmoreExamples.jl/releases) also carries the rendered copies of that version as HTML files.
 
 ## Installation
 
