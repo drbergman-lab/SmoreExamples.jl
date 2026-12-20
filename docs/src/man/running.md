@@ -59,10 +59,12 @@ examples[3].file, examples[3].title
     server runs: the notebook is used in the browser, and `Ctrl+C` in the REPL
     stops the server.
 
-    Pluto's package manager gives each notebook an environment of its own.
-    The first time a notebook runs, Pluto installs the packages that the
-    notebook loads into that environment: Smore.jl, Plots.jl and, in four of
-    the five notebooks, Distributions.jl. That can take several minutes.
+    Pluto's package manager gives each notebook an environment of its own,
+    set out in the notebook file, which holds Smore.jl to the version the
+    notebook was written for. The first time a notebook runs, Pluto installs
+    the packages that the notebook loads into that environment: Smore.jl,
+    Plots.jl and, in four of the five notebooks, Distributions.jl. That can
+    take several minutes.
     Smore.jl comes from the BergmanLabRegistry, so the registry must be
     installed, which it is after the
     [installation steps](../index.md#Installation). After that first run, a
@@ -87,12 +89,13 @@ run_example("cm_posterior_pipeline.jl")
     cell runs (checked with Pluto 1.1.0: `Base.active_project()` in the
     notebook process is a `pkg_envs` folder in Pluto's scratch space, and
     `LOAD_PATH` is `["@", "@stdlib"]`). Two things follow. The package
-    versions a notebook runs with are the newest the installed registries
-    allow, not those the `[compat]` section of SmoreExamples.jl's
-    `Project.toml` allows. And the `Pkg.instantiate()` call writes a
-    `Manifest.toml` into the SmoreExamples.jl package folder. Every later
-    notebook process reads it and instantiates from it again when the startup
-    expression runs, although no notebook cell runs in that environment.
+    versions a notebook runs with are the newest that the `[compat]` section
+    of the notebook's own project cell (`PLUTO_PROJECT_TOML_CONTENTS`)
+    allows, which matches SmoreExamples.jl's `Project.toml`. And the
+    `Pkg.instantiate()` call writes a `Manifest.toml` into the
+    SmoreExamples.jl package folder. Every later notebook process reads it and
+    instantiates from it again when the startup expression runs, although no
+    notebook cell runs in that environment.
 
 ## Keep your edits
 
@@ -177,8 +180,8 @@ Pluto.run(notebook = notebook, launch_browser = false, port = 1235)
     page with every cell and its output.
 
 !!! tierfull
-    The rendered copies are made ahead of time by running each notebook, and
-    each page states the package versions that ran it. Opening one needs an
+    The rendered copies are made by running each notebook every time this
+    site is built, and each page states the package versions that ran it. Opening one needs an
     internet connection, because the page loads Pluto's display code from the
     jsDelivr content delivery network.
 
@@ -194,6 +197,8 @@ Pluto.run(notebook = notebook, launch_browser = false, port = 1235)
     `docs/render_notebooks.jl` makes the copies. It runs each notebook in a
     `Pluto.ServerSession` with no browser, stops if a cell errors, writes
     `docs/src/rendered/<name>.html` with `Pluto.generate_html`, and records
-    the versions in `docs/src/rendered/versions.toml`. `docs/make.jl` does not
-    run it; the output is committed. Run it again after changing a notebook:
-    `julia --project=. docs/render_notebooks.jl`.
+    the versions in `docs/src/rendered/versions.toml`. CI runs it before
+    `docs/make.jl`; to build the site locally, run it first:
+    `julia --project=. docs/render_notebooks.jl`. The `notebook-assets` job in
+    `.github/workflows/TagBot.yml` runs it again at the release's tag after TagBot makes a
+    release, and attaches the HTML files to that release.

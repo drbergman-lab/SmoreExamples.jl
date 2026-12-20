@@ -5,15 +5,15 @@ import Markdown, SHA, TOML
 
 # The pages under docs/src/examples/ call this from an `@eval` block, below
 # their link to the notebook's rendered copy (docs/src/rendered/*.html, made by
-# docs/render_notebooks.jl and committed). It returns a sentence with the
-# versions that made the copy, and stops the build if the notebook has changed
-# since. The link itself is written in the page, because Documenter does not
+# docs/render_notebooks.jl, which CI runs before this file). It returns a
+# sentence with the versions that made the copy, and stops the build if the
+# notebook has changed since. The link itself is written in the page, because Documenter does not
 # rewrite relative links that come out of an `@eval` block.
 function rendered_notebook_note(file)
     rendered = joinpath(@__DIR__, "src", "rendered")
     html = replace(file, r"\.jl$" => ".html")
     versions = TOML.parsefile(joinpath(rendered, "versions.toml"))
-    redo = "run `julia --project=. docs/render_notebooks.jl $file` and commit the result"
+    redo = "run `julia --project=. docs/render_notebooks.jl $file` first"
     (haskey(versions, file) && isfile(joinpath(rendered, html))) ||
         error("no rendered copy of $file: $redo")
     v = versions[file]
