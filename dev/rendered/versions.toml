@@ -1,65 +1,65 @@
 # Written by docs/render_notebooks.jl. Do not edit by hand.
 ["cm_posterior_pipeline.jl"]
 Distributions = "0.25.136"
-Plots = "1.41.10"
-Pluto = "1.1.0"
+Plots = "1.41.11"
+Pluto = "1.1.1"
 Smore = "0.9.0"
 SmoreBase = "0.5.2"
 SmoreFit = "0.8.0"
 SmoreGSA = "0.5.0"
-julia = "1.13.4"
-rendered = "2026-12-09"
-seconds = 44
-source_sha256 = "5fe419d35e2ae4f68990b313566908100c309be15c1e010539881fc424e0770b"
+julia = "1.13.5"
+rendered = "2026-12-20"
+seconds = 180
+source_sha256 = "2e3b7e1054aa44fe3506d9bd8cfea3754980ea8314d39ca108714ba1794cdb80"
 
 ["logistic_growth_pipeline.jl"]
 Distributions = "0.25.136"
-Plots = "1.41.10"
-Pluto = "1.1.0"
+Plots = "1.41.11"
+Pluto = "1.1.1"
 Smore = "0.9.0"
 SmoreBase = "0.5.2"
 SmoreFit = "0.8.0"
 SmoreGSA = "0.5.0"
-julia = "1.13.4"
-rendered = "2026-12-09"
-seconds = 60
-source_sha256 = "c14468f4b63041a0498d8c3740017aa841085767e6fe6925ed3867853068ca56"
+julia = "1.13.5"
+rendered = "2026-12-20"
+seconds = 31
+source_sha256 = "08dd53879c309374a7b57f0d3b8d702e985be41e3cdd07ceb5658af6843d6f04"
 
 ["nonidentifiability.jl"]
 Distributions = "0.25.136"
-Plots = "1.41.10"
-Pluto = "1.1.0"
+Plots = "1.41.11"
+Pluto = "1.1.1"
 Smore = "0.9.0"
 SmoreBase = "0.5.2"
 SmoreFit = "0.8.0"
 SmoreGSA = "0.5.0"
-julia = "1.13.4"
-rendered = "2026-12-09"
-seconds = 22
-source_sha256 = "1acd556188142cff34b53168731619000da7ca1ed7f3d2fad9635259b1137571"
+julia = "1.13.5"
+rendered = "2026-12-20"
+seconds = 25
+source_sha256 = "9cefe04bf0c1ccef7581ba1a81e3bb62423c1c9ac61ca0ca2a5daa48104c0c69"
 
 ["replicate_runs_custom_loss.jl"]
 Distributions = "0.25.136"
-Plots = "1.41.10"
-Pluto = "1.1.0"
+Plots = "1.41.11"
+Pluto = "1.1.1"
 Smore = "0.9.0"
 SmoreBase = "0.5.2"
 SmoreFit = "0.8.0"
 SmoreGSA = "0.5.0"
-julia = "1.13.4"
-rendered = "2026-12-07"
-seconds = 25
-source_sha256 = "e4a7cda9db52593e8f9f9f6a8db4842298d90902bcc954e9b293bf8fafff9548"
+julia = "1.13.5"
+rendered = "2026-12-20"
+seconds = 26
+source_sha256 = "462e2b4c91f6b4d28006008cbbe721fd7a016048167f65869d50b5996e57361d"
 
 ["single_obs_custom_data.jl"]
 Distributions = "0.25.136"
-Plots = "1.41.10"
-Pluto = "1.1.0"
+Plots = "1.41.11"
+Pluto = "1.1.1"
 Smore = "0.9.0"
 SmoreBase = "0.5.2"
 SmoreFit = "0.8.0"
 SmoreGSA = "0.5.0"
-julia = "1.13.4"
-rendered = "2026-12-09"
-seconds = 22
-source_sha256 = "a1cdef0e6d421ffd9885183522fbded38ec17ae1d1d855727275b333779fbd0a"
+julia = "1.13.5"
+rendered = "2026-12-20"
+seconds = 25
+source_sha256 = "5f6a706edc4f81d8cdee516a54f0a68a0478c9f4e1c47170b8f2bbe582522520"
