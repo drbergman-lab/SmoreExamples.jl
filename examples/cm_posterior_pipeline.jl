@@ -477,7 +477,7 @@ Smore = "23b2bb2a-7f74-494c-9af6-5faea0e0a514"
 
 [compat]
 Plots = "1"
-Smore = "0.9"
+Smore = "0.10"
 """
 
 # ╔═╡ Cell order:

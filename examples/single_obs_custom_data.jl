@@ -279,7 +279,7 @@ Statistics = "10745b16-79ce-11e8-11f9-7d13ad32a3b2"
 [compat]
 Distributions = "0.25"
 Plots = "1"
-Smore = "0.9"
+Smore = "0.10"
 """
 
 # ╔═╡ Cell order:
