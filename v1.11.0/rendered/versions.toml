@@ -1,0 +1,65 @@
+# Written by docs/render_notebooks.jl. Do not edit by hand.
+["cm_posterior_pipeline.jl"]
+Distributions = "0.25.136"
+Plots = "1.41.11"
+Pluto = "1.1.1"
+Smore = "0.10.0"
+SmoreBase = "0.6.0"
+SmoreFit = "0.9.0"
+SmoreGSA = "0.6.0"
+julia = "1.13.5"
+rendered = "2026-12-21"
+seconds = 197
+source_sha256 = "f99d8643e0e001d9030c8a86a46414df300557379e8ffb40453429a52a954d60"
+
+["logistic_growth_pipeline.jl"]
+Distributions = "0.25.136"
+Plots = "1.41.11"
+Pluto = "1.1.1"
+Smore = "0.10.0"
+SmoreBase = "0.6.0"
+SmoreFit = "0.9.0"
+SmoreGSA = "0.6.0"
+julia = "1.13.5"
+rendered = "2026-12-21"
+seconds = 34
+source_sha256 = "39937d43bfe0a126cf6cce94973faab3012d63b6458d3e77a852605ed1acf8d7"
+
+["nonidentifiability.jl"]
+Distributions = "0.25.136"
+Plots = "1.41.11"
+Pluto = "1.1.1"
+Smore = "0.10.0"
+SmoreBase = "0.6.0"
+SmoreFit = "0.9.0"
+SmoreGSA = "0.6.0"
+julia = "1.13.5"
+rendered = "2026-12-21"
+seconds = 27
+source_sha256 = "962fd68e106e02c6312a40bf46a1ff18f211c7d092550eb5e8029d088cc5e3d9"
+
+["replicate_runs_custom_loss.jl"]
+Distributions = "0.25.136"
+Plots = "1.41.11"
+Pluto = "1.1.1"
+Smore = "0.10.0"
+SmoreBase = "0.6.0"
+SmoreFit = "0.9.0"
+SmoreGSA = "0.6.0"
+julia = "1.13.5"
+rendered = "2026-12-21"
+seconds = 29
+source_sha256 = "955ec07c054bbb53fa7a308fcb74e7b9eb28384f34437a74dc8148551eb5dafd"
+
+["single_obs_custom_data.jl"]
+Distributions = "0.25.136"
+Plots = "1.41.11"
+Pluto = "1.1.1"
+Smore = "0.10.0"
+SmoreBase = "0.6.0"
+SmoreFit = "0.9.0"
+SmoreGSA = "0.6.0"
+julia = "1.13.5"
+rendered = "2026-12-21"
+seconds = 27
+source_sha256 = "d44c15a7e48765a7accce1fe10e8883ae9dcaca38369bcf0b1a95b88b1d0ce79"
