@@ -353,9 +353,8 @@ let fmt(x) = x === nothing ? "—" : string(round(x; digits = 3))
 	ci(pc) = "[$(fmt(pc.ci_lower)), $(fmt(pc.ci_upper))]"
 	rows = map(eachindex(cm_rs)) do i
 		uq_i = uq_list[i]
-		# fit_result is the shared SMFitResult across all CM param_sets; row i is this one's fit.
-		r = round(uq_i.fit_result.parameters[i, 1]; digits = 3)
-		K = round(uq_i.fit_result.parameters[i, 2]; digits = 3)
+		r = round(uq_i.parameters[1]; digits = 3)
+		K = round(uq_i.parameters[2]; digits = 3)
 		"| $(cm_rs[i]) | $(cm_Ks[i]) | $r | $(ci(uq_i.profiles[1])) | $K | $(ci(uq_i.profiles[2])) |"
 	end
 Markdown.parse("""
@@ -519,7 +518,7 @@ Statistics = "10745b16-79ce-11e8-11f9-7d13ad32a3b2"
 [compat]
 Distributions = "0.25"
 Plots = "1"
-Smore = "0.9"
+Smore = "0.10"
 """
 
 # ╔═╡ Cell order:
